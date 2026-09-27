@@ -1,0 +1,55 @@
+/* src/design/tokens/foundation.css
+
+   STRUCTURAL tokens only. Nothing here is theme-dependent. Brand
+   colors (forest, leaf, gold, clay, soil, surface, surfaceAlt) live
+   EXCLUSIVELY in themes/*.js, injected as :root[data-theme="x"]
+   blocks by ThemeProvider.jsx. This file must never declare a
+   --color-forest / --color-leaf / etc. — doing so previously created
+   a real contradiction: the comment claimed these were a
+   "quietCultivated fallback," but the values didn't match
+   quietCultivated's actual palette, and worse, they silently
+   shadowed the theme system's own color ownership. FIXED below by
+   removing all brand color declarations entirely. */
+
+   :root {
+      /* ---- Structural/UI colors — role-based, theme-independent ---- */
+      --color-text: #2E3A34;
+      --color-text-muted: #6F756F;
+      --color-text-inverse: #F7F5F0;
+      --color-border: #D9D5CC;
+      --color-background: #F7F5F0;
+      --color-background-muted: #ECE9E1;
+    
+      /* ---- Typography ----
+         FIXED: was Playfair Display / Inter, which did not match the
+         established Quiet Cultivated direction (Cormorant Garamond /
+         Manrope / JetBrains Mono) used everywhere else in this project.
+         --font-mono was also missing entirely. */
+      --font-display: "Cormorant Garamond", serif;
+      --font-body: "Manrope", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+    
+      /* ---- Radius ---- */
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-full: 9999px;
+    
+      /* ---- Spacing ---- */
+      --spacing-section: 6rem;
+      --spacing-container: 7rem;
+    
+      /* ---- CSS-only transitions (non-framer-motion).
+         Framer-motion timing lives in JS (behavior/motion.js) and is
+         NOT sourced from here — kept separate because framer-motion
+         cannot consume CSS custom properties. ---- */
+      --transition-css-fast: 180ms;
+      --transition-css-normal: 300ms;
+      --transition-css-slow: 600ms;
+      --transition-css-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    
+      /* ---- Shadows — structural elevation scale ---- */
+      --shadow-soft: 0 10px 30px rgba(46, 58, 52, 0.08);
+      --shadow-elevated: 0 20px 50px rgba(46, 58, 52, 0.12);
+    }
