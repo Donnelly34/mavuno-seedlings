@@ -11,4 +11,11 @@ export default {
     surface: '#F0F4F1',
     surfaceAlt: '#DCE6DF',
   },
+
+  typography: {
+    display: 'Fraunces, serif',
+    body: '"Nunito Sans", system-ui, sans-serif',
+    utility: 'Caveat, cursive',
+  },
+
 };

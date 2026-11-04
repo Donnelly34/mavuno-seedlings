@@ -2,6 +2,7 @@
 export default {
   id: 'botanicalOpulence',
   label: 'Botanical Opulence',
+
   colors: {
     forest: '#1F1B24',
     leaf: '#5A4A6B',
@@ -11,4 +12,12 @@ export default {
     surface: '#FAF7F5',
     surfaceAlt: '#E8DFD8',
   },
+
+  typography: {
+    display: '"Bodoni Moda", serif',
+    body: '"Plus Jakarta Sans", system-ui, sans-serif',
+    utility: 'Unbounded, sans-serif',
+  },
+
+  
 };

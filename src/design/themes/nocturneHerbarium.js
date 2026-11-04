@@ -10,6 +10,7 @@
 export default {
   id: 'nocturneHerbarium',
   label: 'Nocturne Herbarium',
+  luminosity: 'dark',
   colors: {
     forest: '#0D1F12',
     leaf: '#2E5A3D',
@@ -19,4 +20,11 @@ export default {
     surface: '#14231A',      // ADDED — dark botanical surface tone
     surfaceAlt: '#1E2E22',   // ADDED — slightly lighter dark variant
   },
+
+  typography: {
+    display: '"Instrument Serif", serif',
+    body: '"IBM Plex Sans", system-ui, sans-serif',
+    utility: '"IBM Plex Mono", ui-monospace, monospace',
+  },
+
 };

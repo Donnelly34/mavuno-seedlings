@@ -11,4 +11,11 @@ export default {
     surface: '#FBF8F1',
     surfaceAlt: '#EFE7D6',
   },
+
+  typography: {
+    display: '"Libre Baskerville", serif',
+    body: '"Source Sans 3", system-ui, sans-serif',
+    utility: '"DM Mono", ui-monospace, monospace',
+  },
+
 };

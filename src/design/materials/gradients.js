@@ -8,12 +8,12 @@
 // category headers). Keeps white text readable over bright photos
 // without darkening the whole image.
 export const heroOverlay =
-  'bg-gradient-to-t from-[color-mix(in_srgb,var(--color-forest)_85%,transparent)] ' +
-  'via-[color-mix(in_srgb,var(--color-forest)_20%,transparent)] to-transparent';
+  'bg-gradient-to-t from-[color-mix(in_srgb,var(--color-text)_85%,transparent)] ' +
+  'via-[color-mix(in_srgb,var(--color-text)_20%,transparent)] to-transparent';
 
 // Gold sheen — subtle diagonal highlight for primary CTA buttons.
 // Target: "Add to Cart", "Checkout" buttons — adds dimension to a flat
 // clay/gold fill without looking like a cheap glossy-button effect.
 export const goldSheen =
-  'bg-gradient-to-br from-[color-mix(in_srgb,var(--color-gold)_18%,transparent)] ' +
+  'bg-gradient-to-br from-[color-mix(in_srgb,var(--color-accent)_18%,transparent)] ' +
   'to-transparent';

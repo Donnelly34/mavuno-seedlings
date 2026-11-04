@@ -12,4 +12,4 @@ export const elevated = 'shadow-[var(--shadow-elevated)]';
 // as "this brand's shadow" not a default browser drop-shadow.
 // Target: ProductCard hover state.
 export const lifted =
-  'shadow-[0_20px_45px_color-mix(in_srgb,var(--color-forest)_18%,transparent)]';
+  'shadow-[0_20px_45px_color-mix(in_srgb,var(--color-text)_18%,transparent)]';

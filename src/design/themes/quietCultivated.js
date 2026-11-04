@@ -10,6 +10,13 @@ const quietCultivated = {
     surface: '#F7F5F0',
     surfaceAlt: '#ECE9E1',
   },
+
+  typography: {
+    display: '"Cormorant Garamond", serif',
+    body: 'Manrope, sans-serif',
+    utility: '"JetBrains Mono", ui-monospace, monospace',
+  },
+
 };
 
 export default quietCultivated;

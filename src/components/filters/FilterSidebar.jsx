@@ -38,7 +38,8 @@ export default function FilterSidebar() {
 
   return (
     <aside className="w-full md:w-64 flex-shrink-0">
-      <div className="bg-white rounded-2xl shadow-sm p-5">
+      <div className="rounded-2xl border border-white/60 bg-white/85 p-5 shadow-[0_12px_36px_rgba(0,60,30,0.08)] backdrop-blur-xl">
+
 
         {/* Header */}
 

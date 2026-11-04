@@ -31,25 +31,34 @@ export default function Shop() {
   return (
     <motion.div
       {...pageTransition}
-      className="max-w-7xl mx-auto px-4 py-8 lg:py-12"
+      className="max-w-[1440px] mx-auto px-5 py-10 sm:px-8 lg:px-12 lg:py-16"
     >
-      <div className="flex flex-col lg:flex-row gap-8">
-        <button
-          type="button"
-          className="lg:hidden mb-2 flex items-center gap-2 font-medium text-forest"
-          onClick={() => setMobileFiltersOpen((open) => !open)}
-        >
-          <SlidersHorizontal className="h-5 w-5" />
-          Filters
-        </button>
+      <div className="flex flex-col gap-10 lg:flex-row lg:gap-14">
+      <button
+type="button"
+aria-expanded={mobileFiltersOpen}
+aria-controls="mobile-filter-panel"
+className="sticky top-20 z-40 -mx-5 mb-4 flex items-center gap-2 border-b border-forest/10 bg-white/90 px-5 py-3 font-medium text-forest shadow-sm backdrop-blur-xl sm:-mx-8 sm:px-8 lg:hidden"
+onClick={() => setMobileFiltersOpen((open) => !open)}
 
-        <div className="hidden lg:block">
-          <FilterSidebar />
-        </div>
+>
+
+  <SlidersHorizontal className="h-5 w-5" />
+  {mobileFiltersOpen ? 'Hide filters' : 'Filters'}
+</button>
+
+
+        <div className="hidden lg:block lg:w-64 lg:flex-shrink-0">
+  <div className="sticky top-24">
+    <FilterSidebar />
+  </div>
+</div>
+
 
         <AnimatePresence initial={false}>
           {mobileFiltersOpen && (
             <motion.div
+              id="mobile-filter-panel"
               initial={prefersReduced ? false : { opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={prefersReduced ? false : { opacity: 0, height: 0 }}
