@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
-import ProductCard from '../components/product/productCard';
+import ProductCard from '../components/product/ProductCard';
 import useWishlistStore from '../store/useWishlistStore';
 import usePageTransition from '../hooks/usePageTransition';
 

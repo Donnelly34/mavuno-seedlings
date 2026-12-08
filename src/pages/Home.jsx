@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { ShieldCheck, Truck, BookOpen, TreePine, ArrowRight } from 'lucide-react';
 import Button from '../components/ui/Button';
 import StarRating from '../components/ui/StarRating';
-import ProductCard from '../components/product/productCard';
+import ProductCard from '../components/product/ProductCard';
 import usePageTransition from '../hooks/usePageTransition';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { CATEGORIES, PRODUCTS } from '../data/products';

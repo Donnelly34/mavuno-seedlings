@@ -1,7 +1,7 @@
 // src/components/product/ProductGrid.jsx
 
 import { motion, AnimatePresence } from 'framer-motion';
-import ProductCard from './productCard';
+import ProductCard from './ProductCard';
 import { ProductCardSkeleton } from '../ui/Skeleton';
 import useReducedMotion from '../../hooks/useReducedMotion';
 
