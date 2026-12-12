@@ -1,50 +1,93 @@
 // src/store/useCartStore.js
+
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
+import {
+  createVersionedStorage,
+  normalizeCartItems,
+  persistCartItems,
+} from './persistence.js';
+
+const CART_VERSION = 2;
+
 const useCartStore = create(
-persist(
-(set, get) => ({
-items: [],
+  persist(
+    (set, get) => ({
+      items: [],
 
-addItem: (product, qty = 1) =>
-set((state) => {
-const existing = state.items.find((item) => item.product.id === product.id);
-if (existing) {
-return {
-items: state.items.map((item) =>
-item.product.id === product.id
-? { ...item, quantity: item.quantity + qty }
-: item
-),
-};
-}
-return { items: [...state.items, { product, quantity: qty }] };
-}),
+      addItem: (product, qty = 1) =>
+        set((state) => {
+          const existing = state.items.find(
+            (item) => item.product.id === product.id
+          );
 
-removeItem: (id) =>
-set((state) => ({
-items: state.items.filter((item) => item.product.id !== id),
-})),
+          if (existing) {
+            return {
+              items: state.items.map((item) =>
+                item.product.id === product.id
+                  ? { ...item, quantity: item.quantity + qty }
+                  : item
+              ),
+            };
+          }
 
-updateQty: (id, qty) =>
-set((state) => ({
-items: state.items.map((item) =>
-item.product.id === id ? { ...item, quantity: Math.max(1, qty) } : item
-),
-})),
+          return {
+            items: [...state.items, { product, quantity: qty }],
+          };
+        }),
 
-clearCart: () => set({ items: [] }),
+      removeItem: (id) =>
+        set((state) => ({
+          items: state.items.filter(
+            (item) => item.product.id !== id
+          ),
+        })),
 
-getTotalItems: () => get().items.reduce((sum, item) => sum + item.quantity, 0),
+      updateQty: (id, qty) =>
+        set((state) => ({
+          items: state.items.map((item) =>
+            item.product.id === id
+              ? { ...item, quantity: Math.max(1, qty) }
+              : item
+          ),
+        })),
 
-getTotalPrice: () =>
-get().items.reduce((sum, item) => sum + item.product.price * item.quantity, 0),
-}),
-{
-name: 'mavuno-cart',
-}
-)
+      clearCart: () => set({ items: [] }),
+
+      getTotalItems: () =>
+        get().items.reduce(
+          (sum, item) => sum + item.quantity,
+          0
+        ),
+
+      getTotalPrice: () =>
+        get().items.reduce(
+          (sum, item) => sum + item.product.price * item.quantity,
+          0
+        ),
+    }),
+
+    {
+      name: 'mavuno-cart-v2',
+      version: CART_VERSION,
+
+      storage: createVersionedStorage('mavuno-cart'),
+
+      partialize: (state) => ({
+        items: persistCartItems(state.items),
+      }),
+
+      migrate: (persistedState) => ({
+        items: normalizeCartItems(persistedState?.items),
+      }),
+
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        items: normalizeCartItems(persistedState?.items),
+      }),
+    }
+  )
 );
 
 export default useCartStore;
