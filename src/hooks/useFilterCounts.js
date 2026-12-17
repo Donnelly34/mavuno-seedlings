@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { PRODUCTS } from "../../../data/products";
+import { PRODUCTS } from "../data/products";
 
 /**
  * ------------------------------------------------------------------
