@@ -7,7 +7,16 @@
 // secret by itself; it would be unacceptable for the session token. XSS in
 // the admin origin would still defeat CSRF protection, so treat output
 // escaping as a security control.
-const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+const configuredBase = import.meta.env.VITE_API_URL?.trim();
+
+// In development the local backend is the sensible default. In a production
+// build there is no safe default: GitHub Pages cannot run the API, so an unset
+// VITE_API_URL means administration is unavailable instead of pointing the
+// visitor's browser at their own localhost.
+const API_BASE =
+  configuredBase || (import.meta.env.DEV ? 'http://localhost:3000' : '');
+
+export const isAdminApiConfigured = Boolean(API_BASE);
 const CSRF_KEY = 'mavuno_admin_csrf';
 
 let csrfToken = localStorage.getItem(CSRF_KEY);
@@ -19,6 +28,14 @@ export function setCsrfToken(token) {
 }
 
 async function request(path, options = {}) {
+  if (!API_BASE) {
+    const error = new Error(
+      'Administration is not available in this public preview. The storefront remains fully usable.'
+    );
+    error.code = 'API_NOT_CONFIGURED';
+    throw error;
+  }
+
   const headers = {
     ...(options.body ? { 'content-type': 'application/json' } : {}),
     ...(options.headers ?? {}),
@@ -29,13 +46,22 @@ async function request(path, options = {}) {
     headers['x-csrf-token'] = csrfToken;
   }
 
-  const response = await fetch(`${API_BASE}${path}`, {
-    credentials: 'include',
-    ...options,
-    method,
-    headers,
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      credentials: 'include',
+      ...options,
+      method,
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    });
+  } catch {
+    const error = new Error(
+      'The administration service could not be reached. Check your connection and try again later.'
+    );
+    error.code = 'NETWORK_ERROR';
+    throw error;
+  }
 
   if (response.status === 204) return null;
 

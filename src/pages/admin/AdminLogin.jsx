@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { adminApi } from '../../lib/adminApi';
+import { adminApi, isAdminApiConfigured } from '../../lib/adminApi';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ export default function AdminLogin() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (!isAdminApiConfigured) return;
     setError('');
     setSubmitting(true);
 
@@ -41,6 +42,14 @@ export default function AdminLogin() {
         <p className="mt-2 text-sm leading-relaxed text-muted">
           Owner access only. There is no public registration.
         </p>
+
+        {!isAdminApiConfigured ? (
+          <p className="mt-5 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3 text-sm leading-relaxed text-soil">
+            Administration is unavailable in this public preview because no
+            backend service is connected. The storefront and catalogue remain
+            fully usable without signing in.
+          </p>
+        ) : null}
 
         <form onSubmit={handleSubmit} className="mt-7 space-y-4">
           <div>
@@ -84,7 +93,7 @@ export default function AdminLogin() {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !isAdminApiConfigured}
             className="w-full rounded-lg bg-forest px-5 py-3 text-sm font-medium text-surface transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {submitting ? 'Signing in…' : 'Sign in'}
