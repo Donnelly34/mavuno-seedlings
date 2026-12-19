@@ -1,0 +1,2 @@
+ALTER TABLE "legacy_catalogue_snapshots" ADD COLUMN "legacy_record_hash" text;--> statement-breakpoint
+ALTER TABLE "products" ADD CONSTRAINT "products_published_requires_verified" CHECK ("products"."publication_status" <> 'published' OR "products"."verification_status" = 'verified');

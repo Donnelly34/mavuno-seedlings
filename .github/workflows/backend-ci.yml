@@ -1,0 +1,71 @@
+name: backend-ci
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm run test:unit
+
+      - name: Generate test run ID
+        run: echo "TEST_RUN_ID=$(node -e 'console.log(crypto.randomUUID())')" >> "$GITHUB_ENV"
+
+      - name: Provision isolated destructive-test database
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres -c "CREATE ROLE mavuno_test LOGIN;"
+          createdb -h localhost -U postgres -O mavuno_test mavuno_test
+          psql -h localhost -U postgres -d mavuno_test -c "GRANT ALL ON SCHEMA public TO mavuno_test;"
+          psql -h localhost -U mavuno_test -d mavuno_test -c "CREATE TABLE mavuno_test_environment (run_id uuid PRIMARY KEY, purpose text NOT NULL, created_at timestamptz NOT NULL DEFAULT now()); INSERT INTO mavuno_test_environment (run_id, purpose) VALUES ('$TEST_RUN_ID', 'backend-integration');"
+
+      - name: Integration tests
+        env:
+          TEST_DATABASE_URL: postgres://mavuno_test@localhost:5432/mavuno_test
+          TEST_DATABASE_NAME: mavuno_test
+          TEST_DATABASE_ROLE: mavuno_test
+          ALLOW_DESTRUCTIVE_TEST_DB: '1'
+        run: npm run test:integration
+
+      - run: npm run build
+
+      - name: Runtime dependency audit
+        run: npm audit --omit=dev
