@@ -22,6 +22,10 @@ export default {
         soil: 'var(--color-soil)',
         surface: 'var(--color-surface)',
         'surface-alt': 'var(--color-surface-alt)',
+        // Legacy utility names used across components; mapped to real theme
+        // roles so they cannot silently compile to nothing.
+        ivory: 'var(--color-surface)',
+        mist: 'var(--color-surface-alt)',
 
         ink: "var(--color-text)",
         muted: "var(--color-text-muted)",

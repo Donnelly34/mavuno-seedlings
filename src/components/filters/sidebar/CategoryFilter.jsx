@@ -84,6 +84,8 @@ function CategoryFilter() {
 
                     type="button"
 
+                    aria-pressed={category === null}
+
                     onClick={() => setFilter("category", null)}
 
                     className={`
@@ -101,7 +103,7 @@ function CategoryFilter() {
 
                         ${
                             category === null
-                                ? "bg-leaf/10 text-leaf font-semibold"
+                                ? "bg-leaf/10 text-forest font-semibold"
                                 : "hover:bg-mist text-forest"
                         }
 
@@ -131,6 +133,8 @@ function CategoryFilter() {
 
                             type="button"
 
+                            aria-pressed={category === cat.id}
+
                             onClick={() =>
                                 handleCategoryClick(cat.id)
                             }
@@ -153,7 +157,7 @@ function CategoryFilter() {
                                 ${
                                     category === cat.id
 
-                                        ? "bg-leaf/10 text-leaf font-semibold"
+                                        ? "bg-leaf/10 text-forest font-semibold"
 
                                         : "hover:bg-mist text-forest"
 

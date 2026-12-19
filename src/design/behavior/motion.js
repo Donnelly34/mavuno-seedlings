@@ -1,3 +1,5 @@
+import { MOTION_DURATION, MOTION_EASE, durationFor } from '../accessibility/motion.js';
+
 // src/design/behavior/motion.js
 //
 // NEW FILE — Behavior layer of the Design Socket.
@@ -58,3 +60,18 @@ export const heartPulseTransition = {
 // magic number (`latest > 80`) so it can be tuned in one place and so
 // its intent ("scrolled" threshold) is documented instead of implicit.
 export const NAVBAR_SCROLL_THRESHOLD = 80;
+
+/**
+ * Shared motion tokens. Durations come from the accessibility motion policy
+ * so behaviour and reduced-motion handling cannot drift apart.
+ */
+export const MOTION = {
+  fast: MOTION_DURATION.fast,
+  normal: MOTION_DURATION.normal,
+  slow: MOTION_DURATION.slow,
+  ease: MOTION_EASE,
+};
+
+export function motionTransition(reduced = false, duration = MOTION.normal) {
+  return { duration: durationFor(reduced, duration), ease: MOTION.ease };
+}

@@ -9,6 +9,8 @@ import {
   persistWishlistItems,
 } from './persistence.js';
 
+// Same versioned-persistence contract as the cart: store product IDs, then
+// re-resolve them against the current catalogue on load.
 const WISHLIST_VERSION = 2;
 
 const useWishlistStore = create(

@@ -52,7 +52,7 @@ export default function FilterSidebar() {
           {hasActiveFilters(filters) && (
             <button
               onClick={resetFilters}
-              className="text-xs text-clay hover:underline font-medium"
+              className="text-xs text-forest font-medium"
             >
               Clear all
             </button>

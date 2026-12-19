@@ -2,7 +2,7 @@
 // src/components/layout/Navbar.jsx
 
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   AnimatePresence,
   animate,
@@ -16,6 +16,11 @@ import useCartStore from '../../store/useCartStore';
 import useWishlistStore from '../../store/useWishlistStore';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import { navbarGlass, navbarTransparent } from '../../design/materials/glass';
+import {
+  getFocusableElements,
+  restoreFocus,
+  trapFocus,
+} from '../../design/accessibility/focus';
 
 // Behavior layer — motion values extracted, not reinvented.
 import {
@@ -36,10 +41,14 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
   const { scrollY } = useScroll();
   const prefersReduced = useReducedMotion();
+  const drawerRef = useRef(null);
 
   const [scrolled, setScrolled] = useState(false);
+  const solidNavbar = scrolled || !isHome;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -59,6 +68,31 @@ export default function Navbar() {
     setMobileOpen(false);
     setSearchOpen(false);
   }, [location.pathname]);
+
+  // Modal drawer: contain focus, close on Escape, restore focus on close.
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const drawer = drawerRef.current;
+    const previouslyFocused = document.activeElement;
+    const focusable = getFocusableElements(drawer);
+    focusable[0]?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        return;
+      }
+      trapFocus(event, drawer);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      restoreFocus(previouslyFocused);
+    };
+  }, [mobileOpen]);
 
   const cartItems = useCartStore((state) => state.items);
   const wishlistItems = useWishlistStore((state) => state.items);
@@ -86,13 +120,14 @@ export default function Navbar() {
     previousCartCount.current = totalCartItems;
   }, [totalCartItems, prefersReduced]);
 
-  // Search is a local no-op. Fine now, won't survive 100k SKUs —
-  // needs a debounced call to a real search backend eventually.
+  // Search is a real query now: it navigates to the Shop with a durable URL
+  // parameter that the filter store hydrates from.
   const handleSearchSubmit = (event) => {
     event.preventDefault();
     const query = searchQuery.trim();
     if (!query) return;
     setSearchOpen(false);
+    navigate(`/shop?search=${encodeURIComponent(query)}`);
   };
 
   const handleSearchToggle = () => setSearchOpen((c) => !c);
@@ -102,7 +137,7 @@ export default function Navbar() {
   return (
     <motion.nav
     className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-      scrolled ? navbarGlass : navbarTransparent
+      solidNavbar ? navbarGlass : navbarTransparent
     }`}
     aria-label="Primary navigation"
   >
@@ -130,7 +165,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleSearchToggle}
-              className="p-1 text-white transition-colors hover:text-gold"
+              className="p-1 text-white transition-colors hover:text-surface"
               aria-label={searchOpen ? 'Close search' : 'Open search'}
               aria-expanded={searchOpen}
               aria-controls="navbar-search"
@@ -140,8 +175,8 @@ export default function Navbar() {
 
             <Link
               to="/wishlist"
-              className="relative p-1 text-white transition-colors hover:text-gold"
-              aria-label={`Wishlist${totalWishlistItems > 0 ? `, ${totalWishlistItems} items` : ''}`}
+              className="relative p-1 text-white transition-colors hover:text-surface"
+              aria-label={`Wishlist${totalWishlistItems > 0 ? `, ${totalWishlistItems} item${totalWishlistItems === 1 ? '' : 's'}` : ''}`}
             >
               <Heart className="h-5 w-5" />
               <ItemCountBadge count={totalWishlistItems} />
@@ -149,8 +184,8 @@ export default function Navbar() {
 
             <Link
               to="/cart"
-              className="relative p-1 text-white transition-colors hover:text-gold"
-              aria-label={`Cart${totalCartItems > 0 ? `, ${totalCartItems} items` : ''}`}
+              className="relative p-1 text-white transition-colors hover:text-surface"
+              aria-label={`Cart${totalCartItems > 0 ? `, ${totalCartItems} item${totalCartItems === 1 ? '' : 's'}` : ''}`}
             >
               <motion.div ref={cartIconRef}>
                 <ShoppingCart className="h-5 w-5" />
@@ -161,7 +196,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleMobileToggle}
-              className="ml-2 p-1 text-white transition-colors hover:text-gold md:hidden"
+              className="ml-2 p-1 text-white transition-colors hover:text-surface md:hidden"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
@@ -215,7 +250,10 @@ export default function Navbar() {
             />
 
             <motion.aside
+              ref={drawerRef}
               id="mobile-navigation"
+              role="dialog"
+              aria-modal="true"
               initial={prefersReduced ? false : drawerSlideVariants.hidden}
               animate={drawerSlideVariants.visible}
               exit={prefersReduced ? false : drawerSlideVariants.hidden}
@@ -227,7 +265,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={closeMobileMenu}
-                  className="absolute right-4 top-4 p-1 text-white transition-colors hover:text-gold"
+                  className="absolute right-4 top-4 p-1 text-white transition-colors hover:text-surface"
                   aria-label="Close navigation menu"
                 >
                   <X className="h-6 w-6" />
@@ -277,8 +315,8 @@ function NavLink({ to, label, prefersReduced }) {
   return (
     <Link
       to={to}
-      className={`relative inline-block px-1 py-0.5 text-sm font-medium transition-colors hover:text-gold ${
-        isActive ? 'text-gold' : 'text-white'
+      className={`relative inline-block px-1 py-0.5 text-sm font-medium transition-colors hover:text-surface ${
+        isActive ? 'text-surface' : 'text-white/80'
       }`}
       aria-current={isActive ? 'page' : undefined}
     >
@@ -307,7 +345,7 @@ function MobileLink({ to, label, onClick }) {
       onClick={onClick}
       aria-current={isActive ? 'page' : undefined}
       className={`border-b border-white/10 py-2 text-lg font-medium transition-colors ${
-        isActive ? 'text-gold' : 'text-white hover:text-gold'
+        isActive ? 'text-surface' : 'text-white/80 hover:text-surface'
       }`}
     >
       {label}

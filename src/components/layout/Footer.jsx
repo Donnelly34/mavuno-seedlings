@@ -14,22 +14,28 @@ siWhatsapp,
 } from 'simple-icons';
 
 import { CATEGORIES } from '../../data/products';
+import { contactDetails, socialLinks } from '../../data/siteConfig';
 
-// Brand logo renderer for Simple Icons
+const SOCIAL_ICONS = {
+  instagram: siInstagram,
+  facebook: siFacebook,
+  whatsapp: siWhatsapp,
+};
+
 function BrandIcon({ icon, className = 'h-5 w-5' }) {
-return ( <svg
-   viewBox="0 0 24 24"
-   className={className}
-   fill="currentColor"
-   aria-hidden="true"
- > <path d={icon.path} /> </svg>
-);
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  );
 }
 
 export default function Footer() {
-return ( <footer className="bg-forest text-ivory pt-16 pb-8"> <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+return (
+    <footer className="bg-forest text-ivory pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
-```
       {/* Brand column */}
       <div className="lg:col-span-1">
         <div className="flex items-center gap-2 mb-4">
@@ -71,31 +77,33 @@ return ( <footer className="bg-forest text-ivory pt-16 pb-8"> <div className="ma
           Rooted in Kenya. Growing for the world.
         </p>
 
-        {/* Social icons */}
-        <div className="flex gap-3">
-          <a
-            href="#"
-            className="text-white/70 transition-colors hover:text-gold"
-            aria-label="Instagram"
-          >
-            <BrandIcon icon={siInstagram} />
-          </a>
+        <div className="mt-6 flex items-center gap-4">
+          {socialLinks.map((social) => {
+            const icon = SOCIAL_ICONS[social.id];
+            if (!icon) return null;
 
-          <a
-            href="#"
-            className="text-white/70 transition-colors hover:text-gold"
-            aria-label="Facebook"
-          >
-            <BrandIcon icon={siFacebook} />
-          </a>
-
-          <a
-            href="#"
-            className="text-white/70 transition-colors hover:text-gold"
-            aria-label="WhatsApp"
-          >
-            <BrandIcon icon={siWhatsapp} />
-          </a>
+            return social.href ? (
+              <a
+                key={social.id}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="text-white/70 transition-colors hover:text-surface"
+              >
+                <BrandIcon icon={icon} />
+              </a>
+            ) : (
+              <span
+                key={social.id}
+                role="img"
+                aria-label={`${social.name} (official link not yet available)`}
+                className="text-white/35"
+              >
+                <BrandIcon icon={icon} />
+              </span>
+            );
+          })}
         </div>
       </div>
 
@@ -110,7 +118,7 @@ return ( <footer className="bg-forest text-ivory pt-16 pb-8"> <div className="ma
             <li key={link}>
               <Link
                 to={`/${link.toLowerCase() === 'home' ? '' : link.toLowerCase()}`}
-                className="text-white/60 hover:text-gold transition-colors text-sm"
+                className="text-white/60 hover:text-surface transition-colors text-sm"
               >
                 {link}
               </Link>
@@ -130,7 +138,7 @@ return ( <footer className="bg-forest text-ivory pt-16 pb-8"> <div className="ma
             <li key={cat.id}>
               <Link
                 to={`/shop?category=${cat.id}`}
-                className="text-white/60 hover:text-gold transition-colors text-sm flex items-center gap-1.5"
+                className="text-white/60 hover:text-surface transition-colors text-sm flex items-center gap-1.5"
               >
                 <span>{cat.emoji}</span>
                 {cat.label}
@@ -149,27 +157,35 @@ return ( <footer className="bg-forest text-ivory pt-16 pb-8"> <div className="ma
         <ul className="space-y-3">
           <li className="flex items-start gap-2.5 text-white/60 text-sm">
             <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-leaf" />
-            <span>Nairobi, Kenya</span>
+            <span>{contactDetails.location}</span>
           </li>
 
           <li className="flex items-center gap-2.5 text-white/60 text-sm">
             <Phone className="h-4 w-4 flex-shrink-0 text-leaf" />
-            <a
-              href="tel:+254700000000"
-              className="hover:text-gold transition-colors"
-            >
-              +254 700 000 000
-            </a>
+            {contactDetails.phone ? (
+              <a
+                href={`tel:${contactDetails.phone.replace(/\s+/g, '')}`}
+                className="hover:text-surface transition-colors"
+              >
+                {contactDetails.phone}
+              </a>
+            ) : (
+              <span>Phone number to be confirmed</span>
+            )}
           </li>
 
           <li className="flex items-center gap-2.5 text-white/60 text-sm">
             <Mail className="h-4 w-4 flex-shrink-0 text-leaf" />
-            <a
-              href="mailto:info@mavunoseedlings.co.ke"
-              className="hover:text-gold transition-colors"
-            >
-              info@mavunoseedlings.co.ke
-            </a>
+            {contactDetails.email ? (
+              <a
+                href={`mailto:${contactDetails.email}`}
+                className="hover:text-surface transition-colors"
+              >
+                {contactDetails.email}
+              </a>
+            ) : (
+              <span>Email address to be confirmed</span>
+            )}
           </li>
         </ul>
       </div>
@@ -178,8 +194,28 @@ return ( <footer className="bg-forest text-ivory pt-16 pb-8"> <div className="ma
 
     {/* Bottom bar */}
     <div className="mt-12 pt-6 border-t border-white/10">
-      <p className="text-center text-white/40 text-xs">
-        &copy; {new Date().getFullYear()} Mavuno Seedlings. All rights reserved.
+      <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <p className="text-white/40 text-xs">
+          &copy; {new Date().getFullYear()} Mavuno Seedlings. All rights reserved.
+        </p>
+        <Link
+          to="/project-status"
+          className="text-white/40 text-xs transition-colors hover:text-surface"
+        >
+          Project Status &amp; Next Steps
+        </Link>
+      </div>
+      <p className="mt-3 text-center text-[11px] leading-relaxed text-white/40 sm:text-left">
+        Digital experience developed and edited by Donnel Muga. GitHub repository maintained under{' '}
+        <a
+          href="https://github.com/Donnelly34"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-surface"
+        >
+          Donnelly34
+        </a>
+        .
       </p>
     </div>
   </div>

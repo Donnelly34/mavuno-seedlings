@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
 import useFilterStore from "../../store/useFilterStore";
+import useReducedMotion from "../../hooks/useReducedMotion";
 
 import { CATEGORIES } from "../../data/products";
 
@@ -20,6 +21,8 @@ import { CATEGORIES } from "../../data/products";
  */
 
 function ActiveFilterChips() {
+
+    const prefersReduced = useReducedMotion();
 
     const {
 
@@ -236,7 +239,7 @@ function ActiveFilterChips() {
 
                             key={chip.key}
 
-                            layout
+                            layout={!prefersReduced}
 
                             initial={{
 
@@ -270,13 +273,13 @@ function ActiveFilterChips() {
 
                             transition={{
 
-                                duration: .2
+                                duration: prefersReduced ? 0 : .2
 
                             }}
 
                             onClick={() => removeChip(chip)}
 
-                            className="inline-flex items-center gap-2 rounded-full bg-leaf/10 px-3 py-1 text-xs font-medium text-leaf hover:bg-leaf hover:text-white transition-colors"
+                            className="inline-flex items-center gap-2 rounded-full bg-leaf/10 px-3 py-1 text-xs font-medium text-forest hover:bg-leaf/20 transition-colors"
 
                         >
 

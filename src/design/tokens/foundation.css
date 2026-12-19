@@ -28,11 +28,11 @@
       --radius-lg: 0.75rem;
       --radius-xl: 1rem;
       --radius-full: 9999px;
-    
+
       /* ---- Spacing ---- */
       --spacing-section: 6rem;
       --spacing-container: 7rem;
-    
+
       /* ---- CSS-only transitions (non-framer-motion).
          Framer-motion timing lives in JS (behavior/motion.js) and is
          NOT sourced from here — kept separate because framer-motion
@@ -41,10 +41,18 @@
       --transition-css-normal: 300ms;
       --transition-css-slow: 600ms;
       --transition-css-ease: cubic-bezier(0.22, 1, 0.36, 1);
-    
+
       /* ---- Shadows — structural elevation scale ---- */
       --shadow-soft: 0 10px 30px rgba(46, 58, 52, 0.08);
       --shadow-elevated: 0 20px 50px rgba(46, 58, 52, 0.12);
+
+      /* ---- Interaction glow (theme-aware through --color-accent) ---- */
+      --glow-color: var(--color-accent);
+      --glow-blur-soft: 10px;
+      --glow-blur-strong: 34px;
+      --glow-strength-soft: 18%;
+      --glow-strength-strong: 30%;
+      --glow-duration: 320ms;
     }
 
     body {

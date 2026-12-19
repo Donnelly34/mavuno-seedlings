@@ -9,6 +9,10 @@ import {
   persistCartItems,
 } from './persistence.js';
 
+// Persisted cart shape is versioned. Bumping the version must come with a
+// `migrate` path: stored carts from older releases are normalized by product ID
+// against the current catalogue, and the legacy unversioned key is still read
+// as a fallback (see persistence.js).
 const CART_VERSION = 2;
 
 const useCartStore = create(

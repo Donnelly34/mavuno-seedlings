@@ -11,6 +11,7 @@ import useWishlistStore from '../store/useWishlistStore';
 import usePageTransition from '../hooks/usePageTransition';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { PRODUCTS, CATEGORIES } from '../data/products';
+import { iconButtonProps } from '../design/accessibility/interaction';
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -28,6 +29,29 @@ export default function ProductDetail() {
 
   const category = CATEGORIES.find(c => c.id === product.category);
   const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+  const visibleTabs = ['description', 'growingGuide', 'delivery', 'reviews'].filter(tab => {
+    if (tab === 'growingGuide') return Boolean(product.growingGuide);
+    if (tab === 'reviews') return product.reviewCount > 0;
+    return true;
+  });
+
+  const handleTabKeyDown = (event, index) => {
+    const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
+
+    event.preventDefault();
+    const nextIndex =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? visibleTabs.length - 1
+          : (index + (event.key === 'ArrowRight' ? 1 : -1) + visibleTabs.length) %
+            visibleTabs.length;
+    const nextTab = visibleTabs[nextIndex];
+    if (!nextTab) return;
+    setActiveTab(nextTab);
+    document.getElementById(`tab-${nextTab}`)?.focus();
+  };
 
   const handleQtyChange = (delta) => {
     setQty(prev => Math.max(1, prev + delta));
@@ -44,11 +68,6 @@ export default function ProductDetail() {
               <motion.img key={product.image} src={product.image} alt={product.name} className="w-full h-full object-cover" initial={prefersReduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={prefersReduced ? false : { opacity: 0 }} />
             </AnimatePresence>
           </motion.div>
-          <div className="flex gap-3">
-            {[product.image, product.image, product.image, product.image].map((src, i) => (
-              <div key={i} className="w-20 h-20 rounded-lg overflow-hidden border-2 border-mist cursor-pointer"><img src={src} alt="" className="w-full h-full object-cover" /></div>
-            ))}
-          </div>
         </div>
         <div className="space-y-6">
           <div>
@@ -64,13 +83,13 @@ export default function ProductDetail() {
             <span className="text-xs font-medium text-forest">Stock:</span>
             <Badge variant="stock" value={product.stock}>{product.stock > 10 ? 'In Stock' : product.stock > 0 ? 'Low Stock' : 'Out of Stock'}</Badge>
           </div>
-          <div className="font-mono text-3xl font-bold text-clay">KES {product.price.toLocaleString()}</div>
+          <div className="font-mono text-3xl font-bold text-forest">KES {product.price.toLocaleString()}</div>
           <div className="flex items-center gap-4">
             <span className="text-sm font-medium text-forest">Qty:</span>
             <div className="flex items-center border border-soil/20 rounded-lg">
-              <button onClick={() => handleQtyChange(-1)} className="p-2.5 hover:bg-mist"><Minus className="h-4 w-4" /></button>
+              <button {...iconButtonProps('Decrease quantity')} onClick={() => handleQtyChange(-1)} className="p-2.5 hover:bg-surface-alt"><Minus className="h-4 w-4" aria-hidden="true" /></button>
               <motion.span key={qty} initial={qtyAnim && !prefersReduced ? { y: 20, opacity: 0 } : false} animate={qtyAnim && !prefersReduced ? { y: 0, opacity: 1 } : {}} className="w-12 text-center font-medium">{qty}</motion.span>
-              <button onClick={() => handleQtyChange(1)} className="p-2.5 hover:bg-mist"><Plus className="h-4 w-4" /></button>
+              <button {...iconButtonProps('Increase quantity')} onClick={() => handleQtyChange(1)} className="p-2.5 hover:bg-surface-alt"><Plus className="h-4 w-4" aria-hidden="true" /></button>
             </div>
           </div>
           <div className="flex flex-wrap gap-4">
@@ -80,33 +99,48 @@ export default function ProductDetail() {
             </Button>
           </div>
           <div className="flex flex-wrap gap-2">
-            {product.climateZones.map(zone => <span key={zone} className="px-3 py-1 bg-leaf/10 text-leaf rounded-full text-xs font-medium flex items-center gap-1"><MapPin className="h-3 w-3" /> {zone}</span>)}
+            {product.climateZones.map(zone => <span key={zone} className="px-3 py-1 bg-leaf/10 text-forest rounded-full text-xs font-medium flex items-center gap-1"><MapPin className="h-3 w-3" aria-hidden="true" /> {zone}</span>)}
           </div>
         </div>
       </div>
       <div className="mt-16">
-        <div className="flex border-b border-mist gap-6">
-          {['description', 'growingGuide', 'delivery', 'reviews'].filter(tab => {
-            if (tab === 'growingGuide') return product.growingGuide;
-            if (tab === 'reviews') return product.reviewCount > 0;
-            return true;
-          }).map(tab => (
-            <button key={tab} onClick={() => setActiveTab(tab)} className={`pb-3 text-sm font-medium transition-colors ${activeTab === tab ? 'text-leaf border-b-2 border-leaf' : 'text-soil'}`}>
+        <div role="tablist" aria-label="Product information" className="flex gap-6 border-b border-hairline">
+          {visibleTabs.map((tab, index) => (
+            <button
+              key={tab}
+              id={`tab-${tab}`}
+              role="tab"
+              aria-selected={activeTab === tab}
+              aria-controls={`panel-${tab}`}
+              tabIndex={activeTab === tab ? 0 : -1}
+              onClick={() => setActiveTab(tab)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}
+              className={`pb-3 text-sm font-medium transition-colors ${activeTab === tab ? 'border-b-2 border-forest text-forest' : 'text-soil hover:text-forest'}`}
+            >
               {tab.charAt(0).toUpperCase() + tab.slice(1).replace('growingGuide', 'Growing Guide')}
             </button>
           ))}
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={activeTab} initial={prefersReduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={prefersReduced ? false : { opacity: 0, y: -10 }} className="py-6 text-soil leading-relaxed">
+          <motion.div key={activeTab} role="tabpanel" id={`panel-${activeTab}`} aria-labelledby={`tab-${activeTab}`} initial={prefersReduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={prefersReduced ? false : { opacity: 0, y: -10 }} className="py-6 text-soil leading-relaxed">
             {activeTab === 'description' && <p>{product.description}</p>}
             {activeTab === 'growingGuide' && product.growingGuide && <p>{product.growingGuide}</p>}
             {activeTab === 'delivery' && (
               <div className="flex gap-6 flex-wrap">
-                <div className="flex items-center gap-2"><Truck className="h-5 w-5 text-leaf" /><span>Nationwide delivery within 3-5 days</span></div>
+                <div className="flex items-center gap-2"><Truck className="h-5 w-5 text-forest" aria-hidden="true" /><span>Nationwide delivery within 3-5 days</span></div>
                 <p>Height at delivery: {product.heightAtDelivery}</p>
               </div>
             )}
-            {activeTab === 'reviews' && <p>Loading reviews...</p>}
+            {activeTab === 'reviews' && (
+              // NOTE: no review data source exists yet (no API, no stored
+              // reviews). Show an honest empty state instead of a loading
+              // state that can never resolve. The review counts in the
+              // catalogue are unverified legacy values.
+              <p className="text-soil">
+                Customer reviews are not available yet. The nursery is still
+                verifying its product information.
+              </p>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -117,9 +151,9 @@ export default function ProductDetail() {
             {related.map(p => (
               <Link key={p.id} to={`/shop/${p.id}`} className="group">
                 <div className="bg-white rounded-xl shadow-sm p-3 hover:shadow-md transition">
-                  <img src={p.image} className="w-full aspect-square object-cover rounded-lg mb-2" />
+                  <img src={p.image} alt={p.name} className="w-full aspect-square object-cover rounded-lg mb-2" />
                   <p className="text-sm font-medium text-forest">{p.name}</p>
-                  <p className="font-mono text-clay font-bold">KES {p.price}</p>
+                  <p className="font-mono text-forest font-bold">KES {p.price}</p>
                 </div>
               </Link>
             ))}

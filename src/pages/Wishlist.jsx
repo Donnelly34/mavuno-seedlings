@@ -1,8 +1,7 @@
 // src/pages/Wishlist.jsx
 import { motion } from 'framer-motion';
 import { Heart, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import Button from '../components/ui/Button';
+import ButtonLink from '../components/ui/ButtonLink';
 import ProductCard from '../components/product/ProductCard';
 import useWishlistStore from '../store/useWishlistStore';
 import usePageTransition from '../hooks/usePageTransition';
@@ -18,7 +17,7 @@ export default function Wishlist() {
         <div className="text-center py-20">
           <Heart className="h-16 w-16 text-soil/30 mx-auto mb-4" />
           <p className="text-soil mb-6">Save the ones you love.</p>
-          <Link to="/shop"><Button>Explore Seedlings <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+          <ButtonLink to="/shop">Explore Seedlings <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></ButtonLink>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

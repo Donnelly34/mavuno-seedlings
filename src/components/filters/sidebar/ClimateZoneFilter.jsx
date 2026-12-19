@@ -69,7 +69,7 @@ function ClimateZoneFilter() {
                             cursor-pointer
                             text-sm
                             text-forest
-                            hover:text-leaf
+                            hover:text-forest
                             transition-colors
                         "
                     >
@@ -81,7 +81,7 @@ function ClimateZoneFilter() {
                             className="
                                 rounded
                                 border-soil/30
-                                text-leaf
+                                text-forest
                                 focus:ring-leaf
                             "
                         />

@@ -53,6 +53,11 @@ const Cart = lazy(() => import('./pages/Cart'));
 const Checkout = lazy(() => import('./pages/Checkout'));
 const Wishlist = lazy(() => import('./pages/Wishlist'));
 const About = lazy(() => import('./pages/About'));
+const ProjectStatus = lazy(() => import('./pages/ProjectStatus'));
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
+const AdminCatalogue = lazy(() => import('./pages/admin/AdminCatalogue'));
+const AdminProductEdit = lazy(() => import('./pages/admin/AdminProductEdit'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 /* -------------------------------------------------------------------------- */
@@ -138,6 +143,28 @@ function ToastProvider({ children }) {
 function AnimatedRoutes() {
   const location = useLocation();
 
+  useEffect(() => {
+    const titles = {
+      '/': 'Mavuno Seedlings',
+      '/shop': 'Shop Seedlings | Mavuno Seedlings',
+      '/cart': 'Your Cart | Mavuno Seedlings',
+      '/checkout': 'Checkout | Mavuno Seedlings',
+      '/wishlist': 'Your Wishlist | Mavuno Seedlings',
+      '/about': 'About | Mavuno Seedlings',
+      '/project-status': 'Project Status & Next Steps | Mavuno Seedlings',
+    };
+
+    document.title = location.pathname.startsWith('/admin')
+      ? 'Administration | Mavuno Seedlings'
+      : location.pathname.startsWith('/shop/')
+        ? 'Product | Mavuno Seedlings'
+        : titles[location.pathname] ?? 'Mavuno Seedlings';
+
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
+
   return (
     <AnimatePresence mode="wait" initial={false}>
       {/* ^ UNCHANGED — deliberately NOT touched. `mode="wait"` controls
@@ -171,6 +198,13 @@ function AnimatedRoutes() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/about" element={<About />} />
+          <Route path="/project-status" element={<ProjectStatus />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminCatalogue />} />
+            <Route path="catalogue" element={<AdminCatalogue />} />
+            <Route path="catalogue/:id" element={<AdminProductEdit />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

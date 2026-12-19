@@ -1,34 +1,52 @@
 // src/pages/Home.jsx
-import { useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Truck, BookOpen, TreePine, ArrowRight } from 'lucide-react';
 import Button from '../components/ui/Button';
-import StarRating from '../components/ui/StarRating';
-import ProductCard from '../components/product/ProductCard';
+import ButtonLink from '../components/ui/ButtonLink';
+import FeaturedSeedlingsCarousel from '../components/home/FeaturedSeedlingsCarousel';
 import usePageTransition from '../hooks/usePageTransition';
 import useReducedMotion from '../hooks/useReducedMotion';
+import { fadeUp, staggerContainer } from '../design/behavior/variants';
 import { CATEGORIES, PRODUCTS } from '../data/products';
 
 const featuredProducts = PRODUCTS.filter(p => p.tags.includes('bestseller')).slice(0, 6);
-const testimonials = [
-  { name: 'Grace W.', location: 'Kiambu', text: 'My Hass avocado seedlings are thriving. Mavuno made it so easy!', rating: 5 },
-  { name: 'David M.', location: 'Meru', text: "Best quality mango grafts I've ever planted. Already fruiting in 2 years.", rating: 5 },
-  { name: 'Achieng O.', location: 'Kisumu', text: "The growing guides are a lifesaver. I'm a first-time farmer and my pawpaws are healthy.", rating: 4 },
-];
 
 export default function Home() {
   const prefersReduced = useReducedMotion();
   const pageTransition = usePageTransition();
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterMessage, setNewsletterMessage] = useState('');
 
-  const containerVariants = prefersReduced ? {} : {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.08 } },
-  };
-  const itemVariants = prefersReduced ? {} : {
-    hidden: { y: 40, opacity: 0 },
-    visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 200, damping: 20 } },
+  const containerVariants = prefersReduced ? {} : staggerContainer;
+  const itemVariants = prefersReduced ? {} : fadeUp;
+
+  const howItWorksContainer = prefersReduced
+    ? {}
+    : {
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.16, delayChildren: 0.1 } },
+      };
+  const howItWorksItem = prefersReduced
+    ? {}
+    : {
+        hidden: { opacity: 0, y: 24, scale: 0.92 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          transition: { type: 'spring', stiffness: 180, damping: 22 },
+        },
+      };
+
+  const handleNewsletter = (event) => {
+    event.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setNewsletterMessage(
+      'Thank you. Newsletter delivery is not yet connected in this demonstration.'
+    );
+    setNewsletterEmail('');
   };
 
   return (
@@ -42,11 +60,21 @@ export default function Home() {
               Your Orchard <br /><span className="text-gold">Starts Here.</span>
             </motion.h1>
             <motion.p variants={itemVariants} className="text-lg text-ivory/80 max-w-md">
-              Premium grafted seedlings. Expert growing guides. Delivered across Kenya.
+              Premium grafted seedlings and expert growing guides for Kenyan growers.
             </motion.p>
             <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-              <Link to="/shop"><Button variant="primary" size="lg">Browse Seedlings <ArrowRight className="ml-2 h-5 w-5" /></Button></Link>
-              <Link to="/about"><Button variant="ghost" size="lg" className="border border-ivory/20 text-ivory hover:bg-ivory/10">Our Story</Button></Link>
+              <ButtonLink to="/shop" variant="primary" size="lg" premiumUnderline>
+                Browse Seedlings <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink
+                to="/about"
+                variant="ghost"
+                size="lg"
+                premiumUnderline
+                className="border border-surface/20 text-surface hover:bg-surface/10"
+              >
+                Our Story
+              </ButtonLink>
             </motion.div>
           </motion.div>
           <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-2 gap-4">
@@ -63,9 +91,9 @@ export default function Home() {
       {/* Trust Bar */}
       <section className="bg-ivory py-12">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[{ icon: ShieldCheck, label: 'Grafted & Healthy' },{ icon: Truck, label: 'Nationwide Delivery' },{ icon: BookOpen, label: 'Growing Guides Included' },{ icon: TreePine, label: 'Climate-Zone Matched' }].map((item, i) => (
+          {[{ icon: ShieldCheck, label: 'Grafted Seedlings' },{ icon: Truck, label: 'Delivery Details Pending' },{ icon: BookOpen, label: 'Growing Guides Included' },{ icon: TreePine, label: 'Climate-Zone Matched' }].map((item, i) => (
             <motion.div key={i} initial={prefersReduced ? false : { opacity: 0, y: 10 }} whileInView={prefersReduced ? {} : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: prefersReduced ? 0 : i * 0.1 }} className="flex flex-col items-center gap-2 text-center">
-              <div className="p-3 rounded-full bg-leaf/10"><item.icon className="h-6 w-6 text-leaf" /></div>
+              <div className="p-3 rounded-full bg-leaf/10"><item.icon className="h-6 w-6 text-forest" aria-hidden="true" /></div>
               <span className="text-sm font-medium text-forest">{item.label}</span>
             </motion.div>
           ))}
@@ -73,8 +101,11 @@ export default function Home() {
       </section>
 
       {/* Category Showcase */}
-      <section className="py-20 bg-mist">
-        <div className="max-w-7xl mx-auto px-4">
+      <section className="category-canopy relative overflow-hidden py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <span className="absolute -right-6 top-4 select-none font-display text-[14rem] leading-none text-forest opacity-[0.04]">✿</span>
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4">
           <motion.h2 initial={prefersReduced ? false : { opacity: 0 }} whileInView={prefersReduced ? {} : { opacity: 1 }} viewport={{ once: true }} className="font-display text-4xl md:text-5xl text-forest text-center mb-12">
             What Will You Grow?
           </motion.h2>
@@ -82,7 +113,11 @@ export default function Home() {
             {CATEGORIES.map((cat) => {
               const count = PRODUCTS.filter(p => p.category === cat.id).length;
               return (
-                <motion.div key={cat.id} whileHover={prefersReduced ? {} : { y: -8, scale: 1.02 }} className="relative bg-white rounded-2xl p-6 shadow-sm cursor-pointer group overflow-hidden">
+                <Link
+                  key={cat.id}
+                  to={`/shop?category=${cat.id}`}
+                  className="relative bg-white rounded-2xl p-6 shadow-sm group overflow-hidden transition-transform duration-300 hover:-translate-y-2 hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-forest/50"
+                >
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-0 group-hover:opacity-10 transition-opacity">
                     <span className="text-9xl transform scale-100 group-hover:scale-125 transition-transform duration-500">{cat.emoji}</span>
                   </div>
@@ -91,91 +126,103 @@ export default function Home() {
                     <span className="font-medium text-forest text-center text-sm">{cat.label}</span>
                     <span className="text-xs text-soil/60">{count} varieties</span>
                   </div>
-                </motion.div>
+                </Link>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="py-20 bg-ivory">
+      {/* Featured Seedlings */}
+      <section
+        id="featured-seedlings"
+        tabIndex={-1}
+        aria-labelledby="featured-seedlings-heading"
+        className="scroll-mt-24 py-20 bg-surface"
+      >
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between mb-10">
-            <motion.h2 initial={prefersReduced ? false : { opacity: 0 }} whileInView={prefersReduced ? {} : { opacity: 1 }} viewport={{ once: true }} className="font-display text-4xl text-forest">
-              Best Sellers
-            </motion.h2>
-            <Link to="/shop" className="text-clay hover:underline font-medium text-sm">View all</Link>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+            <div>
+              <motion.h2
+                id="featured-seedlings-heading"
+                initial={prefersReduced ? false : { opacity: 0 }}
+                whileInView={prefersReduced ? {} : { opacity: 1 }}
+                viewport={{ once: true }}
+                className="font-display text-4xl text-forest"
+              >
+                Featured Seedlings
+              </motion.h2>
+            </div>
+            <Link
+              to="/shop"
+              className="text-forest font-medium text-sm"
+            >
+              View all
+            </Link>
           </div>
-          <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
-            {featuredProducts.map(product => (
-              <div key={product.id} className="min-w-[300px] md:min-w-[340px] snap-start">
-                <ProductCard product={product} variant="featured" />
-              </div>
-            ))}
-          </div>
+
+          <FeaturedSeedlingsCarousel products={featuredProducts} />
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="py-20 bg-forest text-ivory">
-        <div className="max-w-5xl mx-auto px-4 text-center">
+      <section className="how-it-works-canopy relative overflow-hidden py-20 text-surface">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <span className="absolute -left-8 bottom-0 select-none font-display text-[16rem] leading-none text-surface opacity-[0.04]">✿</span>
+        </div>
+        <div className="relative max-w-5xl mx-auto px-4 text-center">
           <h2 className="font-display text-4xl mb-16">How It Works</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <motion.div
+            initial={prefersReduced ? false : 'hidden'}
+            animate={prefersReduced ? undefined : 'visible'}
+            variants={howItWorksContainer}
+            className="grid grid-cols-1 md:grid-cols-4 gap-8"
+          >
             {['Browse', 'Order', 'Deliver', 'Plant'].map((step, idx) => (
-              <motion.div key={step} initial={prefersReduced ? false : { opacity: 0 }} whileInView={prefersReduced ? {} : { opacity: 1 }} viewport={{ once: true }} transition={{ delay: prefersReduced ? 0 : idx * 0.2 }} className="flex flex-col items-center gap-3">
-                <div className="w-16 h-16 rounded-full bg-leaf/30 flex items-center justify-center text-2xl font-bold text-gold">{idx + 1}</div>
+              <motion.div key={step} variants={howItWorksItem} className="flex flex-col items-center gap-3">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-surface/15 bg-surface/10 text-2xl font-bold text-surface">{idx + 1}</div>
                 <span className="font-medium text-lg">{step}</span>
-                <p className="text-ivory/60 text-sm">
-                  {idx === 0 && 'Choose from 50+ varieties'}
-                  {idx === 1 && 'Secure checkout'}
-                  {idx === 2 && 'Nationwide delivery'}
+                <p className="text-surface/70 text-sm">
+                  {idx === 0 && `Choose from ${PRODUCTS.length} varieties`}
+                  {idx === 1 && 'Guided demonstration checkout'}
+                  {idx === 2 && 'Delivery arranged once confirmed'}
                   {idx === 3 && 'Watch them grow'}
                 </p>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 bg-mist">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="font-display text-4xl text-forest text-center mb-12">From Our Growers</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
-              <motion.div key={i} initial={prefersReduced ? false : { opacity: 0, y: 20 }} whileInView={prefersReduced ? {} : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: prefersReduced ? 0 : i * 0.15 }} className="bg-white p-6 rounded-2xl shadow-sm">
-                <StarRating rating={t.rating} className="mb-4" />
-                <p className="text-forest italic mb-4">"{t.text}"</p>
-                <p className="font-medium text-forest">{t.name}</p>
-                <p className="text-sm text-soil">{t.location}</p>
-              </motion.div>
-            ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Newsletter */}
-      <section className="py-20 bg-leaf/10 relative overflow-hidden">
+      <section className="stay-rooted-texture relative overflow-hidden py-20">
+        <span aria-hidden="true" className="absolute -left-16 bottom-0 h-56 w-56 rounded-full border border-forest/10" />
         <div className="max-w-xl mx-auto px-4 text-center relative z-10">
           <h2 className="font-display text-3xl text-forest mb-4">Stay Rooted</h2>
           <p className="text-soil mb-6">Get planting tips and new arrivals to your inbox.</p>
-          <form className="flex gap-3 max-w-md mx-auto">
-            <input type="email" placeholder="your@email.com" className="flex-1 px-4 py-3 rounded-lg border border-soil/20 focus:outline-none focus:border-leaf" />
+          <form onSubmit={handleNewsletter} className="flex gap-3 max-w-md mx-auto">
+            <label htmlFor="newsletter-email" className="sr-only">
+              Email address
+            </label>
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              value={newsletterEmail}
+              onChange={(event) => setNewsletterEmail(event.target.value)}
+              placeholder="your@email.com"
+              className="flex-1 px-4 py-3 rounded-lg border border-soil/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
+            />
             <Button type="submit">Subscribe</Button>
           </form>
+          {newsletterMessage && (
+            <p role="status" className="mt-3 text-sm text-soil">
+              {newsletterMessage}
+            </p>
+          )}
         </div>
         <span className="absolute top-0 right-0 text-[20rem] opacity-5 text-leaf select-none pointer-events-none">🌱</span>
       </section>
     </motion.div>
   );
-}
-// Local featured card variation (smaller)
-function ProductCardFeatured({ product }) {
-  // reuse similar card, but might be okay to import ProductCard with featured variant.
-  // I'll just import ProductCard and use variant="featured" but for brevity I'll use the existing component.
-  // We haven't imported ProductCard though. I'll import it.
-  // But to avoid circular dependencies, it's fine. I'll import at top.
-  // Actually I didn't import ProductCard in this file. I'll add it.
-  // But I already have the main export. I'll just add import at top.
 }

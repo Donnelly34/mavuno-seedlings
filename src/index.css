@@ -3,3 +3,180 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Global interactive hover glow.
+   - Pointer-capable devices only, so touch never gets a sticky hover state.
+   - Theme-aware through the semantic accent token.
+   - Shadow/filter only: no layout shift.
+   - Disabled controls are excluded.
+   - Hover never replaces the separate :focus-visible outline above. */
+@media (hover: hover) and (pointer: fine) {
+  a:not([aria-disabled='true']),
+  button:not(:disabled):not([aria-disabled='true']),
+  [role='button']:not(:disabled):not([aria-disabled='true']) {
+    transition-property: color, background-color, border-color, box-shadow,
+      text-shadow, opacity;
+    transition-duration: var(--glow-duration, 320ms);
+    transition-timing-function: var(--transition-css-ease, ease);
+  }
+
+  a:not([aria-disabled='true']):hover,
+  button:not(:disabled):not([aria-disabled='true']):hover,
+  [role='button']:not(:disabled):not([aria-disabled='true']):hover {
+    /* Soft, substantial glow only: layered blur, no ring or hard edge. */
+    box-shadow:
+      0 0 var(--glow-blur-soft, 10px)
+        color-mix(in srgb, var(--glow-color, var(--color-accent)) var(--glow-strength-soft, 18%), transparent),
+      0 0 var(--glow-blur-strong, 34px)
+        color-mix(in srgb, var(--glow-color, var(--color-accent)) var(--glow-strength-strong, 30%), transparent);
+  }
+}
+
+/* Branded fallback surfaces for the homepage sections that will eventually
+   carry nursery photography. No photographic assets exist in the repository. */
+.category-canopy {
+  background-color: var(--color-surface-alt);
+  background-image:
+    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--color-leaf) 22%, transparent), transparent 42%),
+    radial-gradient(circle at 85% 78%, color-mix(in srgb, var(--color-gold) 16%, transparent), transparent 46%),
+    repeating-linear-gradient(115deg, transparent 0 34px, color-mix(in srgb, var(--color-forest) 4%, transparent) 34px 35px);
+}
+
+.how-it-works-canopy {
+  background-color: var(--color-forest);
+  background-image:
+    radial-gradient(circle at 12% 110%, color-mix(in srgb, var(--color-leaf) 30%, transparent), transparent 42%),
+    radial-gradient(circle at 88% -10%, color-mix(in srgb, var(--color-gold) 14%, transparent), transparent 40%),
+    repeating-linear-gradient(105deg, transparent 0 46px, color-mix(in srgb, var(--color-surface) 4%, transparent) 46px 47px);
+}
+
+.stay-rooted-texture {
+  background-color: var(--color-surface-alt);
+  background-image:
+    repeating-radial-gradient(circle at 15% 120%, transparent 0 26px, color-mix(in srgb, var(--color-soil) 14%, transparent) 26px 27px),
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--color-leaf) 22%, transparent), transparent 45%);
+}
+
+/* Premium underline reveal for the primary editorial CTAs.
+   Uses transform only (no layout shift) and inherits the theme accent. */
+.cta-premium-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.cta-premium-label::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 320ms var(--transition-css-ease, ease),
+    opacity 320ms var(--transition-css-ease, ease);
+}
+
+.cta-premium:focus-visible .cta-premium-label::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Product action row: at very narrow card widths the controls wrap instead of
+   squeezing the Add-to-Cart label into a distorted multi-line shape. The full
+   label and icon stay visible and every control keeps a 44px height. */
+.product-actions {
+  container-type: inline-size;
+}
+
+@container (max-width: 170px) {
+  .product-actions .product-actions-inner {
+    flex-wrap: wrap;
+  }
+
+  .product-actions .product-add {
+    flex: 1 1 100%;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .product-actions .product-wishlist {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print-friendly project guide.
+   All accordion content is printed; navigation and interactive controls are
+   removed. Cards avoid awkward page splits. */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  nav,
+  footer,
+  [data-print-hide],
+  [data-accordion-trigger] {
+    display: none !important;
+  }
+
+  [data-accordion-content] {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+}

@@ -14,6 +14,12 @@ const productById = new Map(
  * or contains invalid JSON.
  *
  * Writes and removals only affect the new storage key.
+ *
+ * NOTE: persisted state stores product IDs and quantities, never whole
+ * product objects. Product content (price, stock, image) changes between
+ * deployments; re-resolving IDs against the current catalogue prevents a
+ * stale saved object from silently overriding fresh data. Unknown IDs are
+ * dropped rather than shown as broken entries.
  */
 export function createVersionedStorage(legacyName) {
   return createJSONStorage(() => ({

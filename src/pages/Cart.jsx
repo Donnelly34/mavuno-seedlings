@@ -1,9 +1,12 @@
 // src/pages/Cart.jsx
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
-import Button from '../components/ui/Button';
+import ButtonLink from '../components/ui/ButtonLink';
+import {
+  iconButtonProps,
+  TOUCH_TARGET_MIN,
+} from '../design/accessibility/interaction';
 import useCartStore from '../store/useCartStore';
 import usePageTransition from '../hooks/usePageTransition';
 import useReducedMotion from '../hooks/useReducedMotion';
@@ -28,7 +31,7 @@ export default function Cart() {
         <motion.div initial={prefersReduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20">
           <ShoppingBag className="h-16 w-16 text-soil/30 mx-auto mb-4" />
           <p className="text-soil mb-6">Your cart is empty. Start growing!</p>
-          <Link to="/shop"><Button>Browse Seedlings</Button></Link>
+          <ButtonLink to="/shop">Browse Seedlings</ButtonLink>
         </motion.div>
       ) : (
         <div className="grid lg:grid-cols-3 gap-8">
@@ -41,19 +44,19 @@ export default function Cart() {
                     <h3 className="font-medium text-forest">{item.product.name}</h3>
                     <p className="text-sm text-soil">KES {item.product.price.toLocaleString()} / each</p>
                     <div className="flex items-center gap-2 mt-2">
-                      <button onClick={() => updateQty(item.product.id, item.quantity - 1)} className="p-1 border rounded"><Minus className="h-4 w-4" /></button>
+                      <button {...iconButtonProps('Decrease quantity')} onClick={() => updateQty(item.product.id, item.quantity - 1)} className={`${TOUCH_TARGET_MIN} p-1 border rounded`}><Minus className="h-4 w-4" aria-hidden="true" /></button>
                       <span className="w-8 text-center">{item.quantity}</span>
-                      <button onClick={() => updateQty(item.product.id, item.quantity + 1)} className="p-1 border rounded"><Plus className="h-4 w-4" /></button>
+                      <button {...iconButtonProps('Increase quantity')} onClick={() => updateQty(item.product.id, item.quantity + 1)} className={`${TOUCH_TARGET_MIN} p-1 border rounded`}><Plus className="h-4 w-4" aria-hidden="true" /></button>
                     </div>
                   </div>
                   <div className="text-right">
                     <p className="font-mono font-bold text-forest">KES {(item.product.price * item.quantity).toLocaleString()}</p>
-                    <button onClick={() => removeItem(item.product.id)} className="text-red-500 hover:text-red-700 mt-3"><Trash2 className="h-4 w-4" /></button>
+                    <button {...iconButtonProps(`Remove ${item.product.name} from cart`)} onClick={() => removeItem(item.product.id)} className="text-red-500 hover:text-red-700 mt-3"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                   </div>
                 </motion.div>
               ))}
             </AnimatePresence>
-            <button onClick={clearCart} className="text-sm text-clay hover:underline">Clear cart</button>
+            <button onClick={clearCart} className="text-sm text-forest">Clear cart</button>
           </div>
           <div className="bg-white rounded-2xl p-6 shadow-sm h-fit">
             <h2 className="font-display text-xl text-forest mb-4">Order Summary</h2>
@@ -71,7 +74,7 @@ export default function Cart() {
                 <option value="Machakos">Machakos</option>
               </select>
             </div>
-            <Link to="/checkout" className="block mt-6"><Button className="w-full">Proceed to Checkout</Button></Link>
+            <ButtonLink to="/checkout" className="mt-6 w-full">Proceed to Checkout</ButtonLink>
           </div>
         </div>
       )}

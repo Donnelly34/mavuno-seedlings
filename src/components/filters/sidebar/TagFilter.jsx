@@ -67,6 +67,7 @@ function TagFilter() {
                         <button
                             key={tag}
                             type="button"
+                            aria-pressed={selected}
                             onClick={() => toggleTag(tag)}
                             className={`
                                 px-3
@@ -81,7 +82,7 @@ function TagFilter() {
                                 ${
                                     selected
                                         ? "bg-leaf text-white border-leaf shadow-sm"
-                                        : "bg-white text-soil border-soil/20 hover:border-leaf hover:text-leaf"
+                                        : "bg-white text-soil border-soil/20 hover:text-forest"
                                 }
                             `}
                         >

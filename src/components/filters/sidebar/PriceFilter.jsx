@@ -98,6 +98,8 @@ function PriceFilter() {
 
                     placeholder="Min"
 
+                    aria-label="Minimum price"
+
                     className="
                         w-full
                         rounded-lg
@@ -107,7 +109,8 @@ function PriceFilter() {
                         py-2
                         text-sm
                         focus:outline-none
-                        focus:border-leaf
+                        focus-visible:ring-2
+                        focus-visible:ring-forest/50
                     "
 
                 />
@@ -138,6 +141,8 @@ function PriceFilter() {
 
                     placeholder="Max"
 
+                    aria-label="Maximum price"
+
                     className="
                         w-full
                         rounded-lg
@@ -147,7 +152,8 @@ function PriceFilter() {
                         py-2
                         text-sm
                         focus:outline-none
-                        focus:border-leaf
+                        focus-visible:ring-2
+                        focus-visible:ring-forest/50
                     "
 
                 />
