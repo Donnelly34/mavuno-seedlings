@@ -45,21 +45,29 @@ jobs:
 
       - run: npm run test:unit
 
-      - name: Generate test run ID
-        run: echo "TEST_RUN_ID=$(node -e 'console.log(crypto.randomUUID())')" >> "$GITHUB_ENV"
+      - name: Generate test run ID and disposable credentials
+        run: |
+          echo "TEST_RUN_ID=$(node -e 'console.log(crypto.randomUUID())')" >> "$GITHUB_ENV"
+          TEST_DATABASE_PASSWORD="$(node -e 'console.log(crypto.randomBytes(24).toString("hex"))')"
+          echo "::add-mask::$TEST_DATABASE_PASSWORD"
+          echo "TEST_DATABASE_PASSWORD=$TEST_DATABASE_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Provision isolated destructive-test database
         env:
           PGPASSWORD: postgres
         run: |
-          psql -h localhost -U postgres -d postgres -c "CREATE ROLE mavuno_test LOGIN;"
+          # The postgres service requires password authentication (scram-sha-256).
+          # The disposable test role therefore needs a password, and the test URL
+          # must carry the same credential. It is generated per run above and
+          # never committed.
+          psql -h localhost -U postgres -d postgres -c "CREATE ROLE mavuno_test LOGIN PASSWORD '$TEST_DATABASE_PASSWORD';"
           createdb -h localhost -U postgres -O mavuno_test mavuno_test
           psql -h localhost -U postgres -d mavuno_test -c "GRANT ALL ON SCHEMA public TO mavuno_test;"
-          psql -h localhost -U mavuno_test -d mavuno_test -c "CREATE TABLE mavuno_test_environment (run_id uuid PRIMARY KEY, purpose text NOT NULL, created_at timestamptz NOT NULL DEFAULT now()); INSERT INTO mavuno_test_environment (run_id, purpose) VALUES ('$TEST_RUN_ID', 'backend-integration');"
+          PGPASSWORD="$TEST_DATABASE_PASSWORD" psql -h localhost -U mavuno_test -d mavuno_test -c "CREATE TABLE mavuno_test_environment (run_id uuid PRIMARY KEY, purpose text NOT NULL, created_at timestamptz NOT NULL DEFAULT now()); INSERT INTO mavuno_test_environment (run_id, purpose) VALUES ('$TEST_RUN_ID', 'backend-integration');"
+          echo "TEST_DATABASE_URL=postgres://mavuno_test:${TEST_DATABASE_PASSWORD}@localhost:5432/mavuno_test" >> "$GITHUB_ENV"
 
       - name: Integration tests
         env:
-          TEST_DATABASE_URL: postgres://mavuno_test@localhost:5432/mavuno_test
           TEST_DATABASE_NAME: mavuno_test
           TEST_DATABASE_ROLE: mavuno_test
           ALLOW_DESTRUCTIVE_TEST_DB: '1'
