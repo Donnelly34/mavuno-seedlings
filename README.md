@@ -29,8 +29,9 @@ shopping experience through:
   - Customer-oriented shopping flows
   - A foundation for inventory and commerce systems
 
-The product is currently a frontend application, progressively prepared for
-operational use, backend services, and commercial deployment.
+The product is currently a working demonstration: a frontend storefront plus a
+backend foundation, progressively prepared for operational use and commercial
+deployment.
 
 Core objectives
 
@@ -97,6 +98,12 @@ CURRENT APPLICATION CAPABILITIES
   About
     Brand and business information
 
+  Project Status
+    Plain-language view of what is built, what is simulated and what is next
+
+  Administration
+    Owner sign-in and staff catalogue management (backend catalogue)
+
   Category navigation
     Discovery by category
 
@@ -115,8 +122,9 @@ CURRENT APPLICATION CAPABILITIES
 Shopping behaviour and state are handled on the client.
 
 IMPORTANT: The checkout UI is not a production payment system. Live payments,
-order persistence, authentication, and backend inventory synchronisation are
-future work.
+order persistence, and backend inventory synchronisation are future work. The
+public storefront and the staff catalogue are currently separate: changes made
+in the administration interface do not automatically appear in the shop.
 
 
 --------------------------------------------------------------------------------
@@ -129,13 +137,21 @@ separates pages, reusable interface components, application state, design
 foundations, and product data, and is evolving toward clearer boundaries
 between data, domain logic, presentation, and future services.
 
+A backend foundation accompanies it: a TypeScript/Fastify modular monolith with
+PostgreSQL (Drizzle ORM) providing the Catalogue API and owner administrator
+authentication. It is a foundation, not a complete commerce platform.
+
 The design system supports multiple visual identities through foundation
 tokens, theme definitions, typography, colour systems, and reusable
 components—so visual identity can change without rewriting core product
 behaviour.
 
-No setup, install, clone, or run instructions are published here.
-The codebase and operational details remain private.
+Developer setup and operational details are kept in the repository's
+`docs/DEVELOPER_HANDOVER_GUIDE.md` and `backend/README.md` rather than in this
+public overview. Release preparation is recorded in
+`docs/FINAL_PUBLICATION_READINESS_REPORT.md` and
+`docs/THREE_BATCH_PUBLICATION_MANIFEST.md`. The codebase remains private and is
+not published for installation or replication.
 
 
 --------------------------------------------------------------------------------
@@ -143,9 +159,9 @@ DEVELOPMENT STATUS
 --------------------------------------------------------------------------------
 
 Stage:          Active development
-Current focus:  Data modelling and domain architecture
-                (reliable contracts for products, categories, pricing,
-                 inventory, filtering, cart, and wishlist)
+Current focus:  Backend foundation and developer handover
+                (catalogue services, owner administration, documentation
+                 for the next engineering team)
 
 Completed milestones (summary)
 
@@ -158,6 +174,16 @@ Completed milestones (summary)
   - Stabilisation
   - Production build verification
   - Private version control
+  - Backend foundation (Catalogue API, owner authentication)
+  - Administration interface for the backend catalogue
+
+Not yet complete
+
+  - Storefront integration with the backend catalogue
+  - Orders, pricing, inventory and live payments (M-Pesa)
+  - Delivery pricing and fulfilment
+  - Production deployment, monitoring and backups
+  - Production security assessment, legal and privacy review
 
 Roadmap (conceptual)
 
@@ -242,7 +268,8 @@ PROJECT STATUS (SNAPSHOT)
   Project:          Mavuno Seedlings
   Type:             E-commerce / horticultural retail
   Stage:            Active development
-  Current phase:    Data modelling & domain architecture
+  Current phase:    Backend foundation & developer handover
+  Active branch:    feat/backend-foundation
   Version control:  Private
 
 
@@ -259,6 +286,24 @@ owner.
 
 Source code, infrastructure, and operational configuration are not published
 for public installation or replication.
+
+
+--------------------------------------------------------------------------------
+ATTRIBUTION
+--------------------------------------------------------------------------------
+
+  Codewriter:            Donnel Muga
+  Editor:                Donnel Muga
+  GitHub account owner:  Donnelly34  (https://github.com/Donnelly34)
+  Repository:            Mavuno Seedlings
+  Active branch:         feat/backend-foundation
+
+Digital experience developed and edited by Donnel Muga.
+GitHub repository maintained under Donnelly34.
+
+GitHub account ownership identifies repository hosting and maintenance; it
+does not independently establish legal ownership of the Mavuno business,
+brand or intellectual property.
 
 
 --------------------------------------------------------------------------------

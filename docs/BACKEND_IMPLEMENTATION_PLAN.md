@@ -1,5 +1,16 @@
 # Backend Implementation Plan
 
+> **Current status (17 December 2026): DRAFT roadmap, partially executed.**
+>
+> **Current governing position**
+> - **B0 (backend foundation) is implemented and locally verified.**
+> - **B1 (Catalogue vertical slice) is implemented**: schema/migrations, domain, validation, service, Drizzle repository, REST API, deny-all administration boundary with audit events, idempotent legacy import and compatibility adapter. The guarded suite passes 52/52 locally.
+> - B1-R1C added database-level publication integrity (deferred constraint trigger) and documentation consolidation.
+> - **B2 is next but is not authorized by B1 completion.** It requires separate authorization and owner decisions on accounts, roles, sessions and guest retrieval.
+> - Anonymous carts remain browser-managed; only authenticated carts use the server. Cart merge policy is unresolved.
+> - Payment, inventory reservation, delivery and admin role designs remain conditional on owner decisions.
+> - The GitHub Actions workflow exists but has not been executed.
+
 **Project:** Mavuno Seedlings
 **Document:** `BACKEND_IMPLEMENTATION_PLAN.md`
 **Phase:** Phase 4 (backend) and beyond

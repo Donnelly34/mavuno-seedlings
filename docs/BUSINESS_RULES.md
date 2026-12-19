@@ -1,5 +1,15 @@
 # Business Rules
 
+> **Current status (17 December 2026): DRAFT (mixed confirmed behaviour, proposals and unresolved decisions).**
+>
+> **Current governing position**
+> - **D-20 supersedes the free-delivery threshold.** Every delivery is chargeable; there is no free-delivery threshold. The KES 300 / free ≥ KES 2,000 constants still exist in `Cart.jsx` and `Checkout.jsx` and are a pending frontend correction, not approved policy.
+> - D-18, D-19 and D-20 are **owner-approved directions**. Guest retrieval, cart merge, delivery zones/rates/coverage and surcharges remain unresolved.
+> - Backorders are disabled by default; stock semantics remain unresolved.
+> - Payment acceptance (BD-26) is unresolved. No payment may be treated as accepted automatically without the owner-approved policy.
+> - Administrative roles are not decided; the implemented boundary denies all administrative catalogue actions until B2.
+> - Confirmed frontend behaviour below describes what the code does today, not what the business has approved.
+
 **Project:** Mavuno Seedlings
 **Document:** `BUSINESS_RULES.md`
 **Phase:** Phase 2 (data modelling) → Phase 5 (commerce)

@@ -1,5 +1,16 @@
 # API Specification
 
+> **Current status (17 December 2026): DRAFT.** Most endpoints below are proposals; only the Catalogue endpoints are implemented.
+>
+> **Current governing position**
+> - Browser actors use server-managed HTTP-only cookie sessions (owner-approved direction). `Authorization: Bearer` examples below are superseded and must not be read as the planned customer/admin mechanism.
+> - Provider callbacks are not authenticated by a signature; IP allowlisting is an origin constraint only.
+> - Delivery quotes are computed by the server from product lines, never from a client-supplied subtotal or fee.
+> - Public exact-stock visibility is undecided; summary availability is the default proposal.
+> - Guest order retrieval remains unresolved.
+> - Errors follow RFC 9457 `application/problem+json`.
+> - Implemented: `GET /api/v1/products`, `GET /api/v1/products/:id`, `GET /api/v1/categories`, and deny-all admin Catalogue routes. Everything else is proposed.
+
 **Project:** Mavuno Seedlings
 **Document:** `API_SPECIFICATION.md`
 **Phase:** Phase 2 (design) → Phase 4 (implementation)

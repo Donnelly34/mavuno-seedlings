@@ -1,5 +1,15 @@
 # Security Requirements
 
+> **Current status (17 December 2026): DRAFT.** The following governs where it conflicts with the text below.
+>
+> **Current governing position**
+> - Password policy is aligned with NIST SP 800-63B-4: minimum 15 characters for a password used alone, minimum 8 only when combined with MFA, at least 64 accepted, breached-password blocklist, no composition rules and no forced rotation. The earlier 12-character minimum is superseded.
+> - Daraja STK callbacks are **unsigned**. IP allowlisting constrains network origin and is **not** payment authentication. STK Query confirms the prompt outcome but does not return the amount, receipt or phone; independent amount/settlement evidence comes from the M-Pesa statement.
+> - Server-managed HTTP-only cookie sessions are an owner-approved direction; implementation belongs to B2.
+> - Administrative MFA is a proposed first-release requirement.
+> - Administrator roles remain undecided; the implemented boundary is deny-all.
+> - Kenyan legal/privacy review remains outstanding. No compliance is claimed.
+
 **Project:** Mavuno Seedlings
 **Document:** `SECURITY_REQUIREMENTS.md`
 **Phase:** Phase 4 (backend) → Phase 7 (reliability)

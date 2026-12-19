@@ -1,5 +1,16 @@
 # Backend Agent Handoff
 
+> **Current status (17 December 2026): DRAFT briefing.** Repository-state statements below may be historical.
+>
+> **Current governing position**
+> - Branch `feat/backend-foundation`, HEAD `9391978…`, Node v24.13.0. The B0/B1 implementation is present in the working tree but **uncommitted**; the owner has not authorized a commit.
+> - Owner-approved directions exist (D-18/D-19/D-20 and the stack). **No ADR has been accepted.** Read `ARCHITECTURE_DECISION_RECORD.md` and `DECISION_TO_CODE_TRACEABILITY.md`.
+> - The implemented stack is Fastify 5 + TypeScript + Drizzle + `pg` + PostgreSQL, with `node:test` (via `tsx`).
+> - Administrative catalogue routes are deny-all until B2; there is no authentication or RBAC.
+> - The frontend still consumes legacy catalogue data. A compatibility adapter exists and is tested, but it is **not consumed** and no frontend API integration has been verified.
+> - Prices, stock, ratings, images and horticultural data remain unverified; they are quarantined in `legacy_catalogue_snapshots` on the backend.
+> - Re-inspect the repository before acting. Do not trust this briefing over actual code.
+
 **Project:** Mavuno Seedlings
 **Document:** `BACKEND_AGENT_HANDOFF.md`
 **Phase:** 2 → 4 (handoff for future backend implementation)
@@ -236,8 +247,21 @@ You have completed the handoff successfully when:
 - `ARCHITECTURE_DECISION_RECORD.md`
 - `PRODUCT_MIGRATION_PLAN.md`
 
-## 17. Revision History
+## 17. Attribution
+
+| Role | Attribution |
+|---|---|
+| Codewriter | Donnel Muga |
+| Editor | Donnel Muga |
+| GitHub account owner | Donnelly34 (`https://github.com/Donnelly34`) |
+| Repository | Mavuno Seedlings |
+| Active branch | `feat/backend-foundation` |
+
+GitHub account ownership identifies repository hosting and maintenance; it does not independently establish legal ownership of the Mavuno business, brand or intellectual property.
+
+## 18. Revision History
 
 | Date | Version | Author | Change |
 |---|---|---|---|
 | 2026-12-15 | 0.1 | Documentation engineer (AI) | Initial handoff briefing. |
+| 2026-12-19 | 0.2 | Donnel Muga | Added attribution. Repository-state statements remain governed by the status block at the top. |

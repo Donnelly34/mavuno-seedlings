@@ -1,5 +1,15 @@
 # Backend Architecture
 
+> **Current status (17 December 2026): DRAFT.** Historical design content below is superseded where it conflicts with the following governing position. Authoritative registers: `BACKEND_CORRECTION_NOTICE.md`, `DECISION_TO_CODE_TRACEABILITY.md`, `B0_IMPLEMENTATION_CHANGELOG.md`, `B1_IMPLEMENTATION_CHANGELOG.md`.
+>
+> **Current governing position**
+> - The modular monolith is implemented under `backend/` using Fastify 5, TypeScript, Drizzle ORM and `pg` against PostgreSQL.
+> - Catalogue owns product identity, classification, media, publication and verification state. Pricing and Inventory are separate future modules and own price and stock.
+> - The hybrid cart is an owner-approved direction (anonymous browser cart, authenticated server cart). The merge policy is unresolved.
+> - Administrative authorization is deny-all until B2. No administrator roles are implemented.
+> - A separate worker deployment is not required for the first release; background design is proposed only.
+> - Audit logging is a platform concern, not owned by Administration.
+
 **Project:** Mavuno Seedlings
 **Document:** `BACKEND_ARCHITECTURE.md`
 **Phase:** Phase 2 (design) → Phase 4 (implementation)

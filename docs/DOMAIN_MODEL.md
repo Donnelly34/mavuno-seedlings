@@ -1,5 +1,14 @@
 # Domain Model
 
+> **Current status (17 December 2026): DRAFT.** The following governs where it conflicts with the text below.
+>
+> **Current governing position**
+> - `verifying` is **not** a payment state. It is a transient worker/job condition. Payment states are `pending`, `submitted`, `paid_unconfirmed`, `paid`, `failed`, `expired`, `needs_review`, `refunded`, `partially_refunded`.
+> - Order state and payment state are separate. Invariants: a paid order has a paid payment; a cancelled order may have a payment under review but never a silently paid one; a refund requires evidence.
+> - `orders.cart_id` is **deferred pending the domain decision**, not required and not unconditionally removed.
+> - Refund and reversal workflows are future capabilities.
+> - Session persistence is proposed as `auth_sessions`; no identity module is implemented yet.
+
 **Project:** Mavuno Seedlings
 **Document:** `DOMAIN_MODEL.md`
 **Phase:** Phase 2 — Data Modelling & Architectural Preparation

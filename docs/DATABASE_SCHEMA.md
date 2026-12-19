@@ -1,5 +1,15 @@
 # Database Schema
 
+> **Current status (17 December 2026): DRAFT.** The SQL below is illustrative design, not executed migrations.
+>
+> **Current governing position**
+> - The only implemented schema is the Catalogue in `backend/drizzle/0000`–`0002` (9 tables plus a deferred publication-integrity trigger). See `backend/src/modules/catalogue/infrastructure/schema.ts`.
+> - Catalogue has **no price or stock columns**. Legacy price, stock, rating and review count exist only in `legacy_catalogue_snapshots`.
+> - A database CHECK enforces `published ⇒ verified`; a deferred constraint trigger enforces `published ⇒ exactly one primary image`.
+> - `orders.cart_id` is deferred pending the domain-model decision. No orders, payments, carts or inventory tables are implemented.
+> - Payment event identity is a derived fingerprint, not a provider-issued ID. The `verifying` state is not persisted.
+> - Table creation order and foreign-key delete rules must follow the corrected designs, not the illustrative order below.
+
 **Project:** Mavuno Seedlings
 **Document:** `DATABASE_SCHEMA.md`
 **Phase:** Phase 2 (design) → Phase 4 (implementation)

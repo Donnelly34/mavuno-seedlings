@@ -2,10 +2,20 @@
 
 **Project:** Mavuno Seedlings
 **Document:** `docs/README.md` (documentation index)
-**Phase:** Phase 2 — Data Modelling & Architectural Preparation
+**Phase:** Phase 4+ — backend foundation and developer handover
 **Status:** DRAFT
-**Date:** 15 December 2026
+**Date:** 15 December 2026 (updated 19 December 2026)
 **Owner:** Project owner (approval required)
+
+> **Current repository position (19 December 2026):** branch
+> `feat/backend-foundation`, HEAD `9391978…`. The frontend storefront, owner
+> admin authentication and the backend Catalogue module are implemented in the
+> working tree. Orders, Pricing, Inventory, Payments and Daraja do not exist,
+> checkout is simulated, and the storefront still reads the legacy local
+> catalogue. Preparation for publication in three batches is recorded in
+> `THREE_BATCH_PUBLICATION_MANIFEST.md`; the release candidate assessment is in
+> `FINAL_PUBLICATION_READINESS_REPORT.md`. Re-inspect the repository before
+> relying on any status statement.
 
 ---
 
@@ -47,6 +57,28 @@ All 16 assigned documents are accounted for. **None is APPROVED.**
 | 15 | `BACKEND_AGENT_HANDOFF.md` | Briefing for the future backend implementation agent | DRAFT | 2→4 |
 | 16 | `ARCHITECTURE_DECISION_RECORD.md` | ADR register (12 proposed decisions, none accepted) | DRAFT | All |
 
+### Additional B0 governance documents
+
+| Document | Purpose | Status |
+|---|---|---|
+| `DECISION_TO_CODE_TRACEABILITY.md` | Maps unresolved business decisions to code boundaries | DRAFT |
+| `B0_IMPLEMENTATION_CHANGELOG.md` | Records every B0 implementation change | DRAFT |
+| `BACKEND_CORRECTION_NOTICE.md` | Index of statements superseded by later reconciliation | DRAFT |
+
+### Additional B1/M1, accessibility and handover documents
+
+| Document | Purpose | Status |
+|---|---|---|
+| `DEVELOPER_HANDOVER_GUIDE.md` | Central onboarding guide for the next engineering team | CURRENT |
+| `B1_IMPLEMENTATION_CHANGELOG.md`, `B1_FINAL_VERIFICATION_REPORT.md`, `B1_FINAL_CLOSURE_REPORT.md` | Catalogue milestone record | DRAFT |
+| `M1_*` documents | Payment/order design package (design only, nothing implemented) | DRAFT |
+| `ACCESSIBILITY_STANDARDS.md`, `ACCESSIBILITY_REMEDIATION_REGISTER.md` | Accessibility baseline and register | DRAFT |
+| `BEHAVIOUR_STANDARDS.md`, `BEHAVIOUR_REMEDIATION_REGISTER.md` | Behaviour baseline and register | DRAFT |
+| `PRE_D1_PROJECT_READINESS_REPORT.md`, `D1_DISCOVERY_AND_IMPLEMENTATION_REPORT.md` | Pre-D1 readiness and D1 discovery evidence | DRAFT |
+| `AB_FOUNDATION_IMPLEMENTATION_REPORT.md`, `AB_FOUNDATION_R1_CORRECTIVE_REPORT.md` | Accessibility/behaviour foundation record | DRAFT |
+| `FINAL_PUBLICATION_READINESS_REPORT.md` | Release-candidate audit, finding register, verification results and readiness verdict | CURRENT |
+| `THREE_BATCH_PUBLICATION_MANIFEST.md` | Exact file inventory, commit messages and owner publication commands for Batches A–C | CURRENT |
+
 ### 3.1 Provenance notes
 
 - **`PRODUCT_CATALOGUE.md`** did not exist in the repository when this documentation set was written. It was reconstructed from `src/data/products.js` and must be reconciled with any earlier version that may exist elsewhere (UD-17).
@@ -67,9 +99,9 @@ The documentation is complete as a draft for Phase 2, but it is **not approved**
 
 ## 5. Development Phase and Milestone Context
 
-- **Current phase:** Phase 2 (data modelling and architectural preparation).
-- **Current branch:** `feat/phase-2-catalogue-migration` (observed on 15 December 2026).
-- **Next milestone:** owner review of the canonical product model, migration strategy and ADR register, followed by either the catalogue migration or the backend foundation (per `BACKEND_IMPLEMENTATION_PLAN.md`).
+- **Current phase:** backend foundation complete as a foundation (Catalogue + owner authentication); commerce modules (Pricing, Inventory, Orders, Payments) not implemented.
+- **Current branch:** `feat/backend-foundation` (repository position as of 19 December 2026).
+- **Next milestone:** owner acceptance of the current backend foundation, then the remaining publication-readiness work (frontend catalogue integration, production deployment, security assessment, legal review).
 - **Phase sequence:** stabilize → model → design → backend → commerce → operations → reliability → intelligence → scale → prove.
 
 ## 6. Evidence and Status Vocabulary
@@ -178,23 +210,38 @@ flowchart TD
 8. **Do not create duplicate documents.** Extend the owning document.
 9. **Use ISO dates** (`YYYY-MM-DD`).
 10. **Approval is explicit.** A document or ADR becomes APPROVED/Accepted only with the owner's recorded decision.
-11. **Documentation currently sits outside version control** (`docs/` is untracked in the repository as observed). Commit it for review once the owner has reviewed the draft.
+11. **Documentation is being brought under version control.** Part of `docs/` is tracked and part is still untracked pending the three-batch publication; see `THREE_BATCH_PUBLICATION_MANIFEST.md`. Commit remaining drafts for review once the owner has reviewed them.
 
 ## 11. Open Questions and Key Outstanding Items
 
-- 17 unresolved owner decisions (**UD-01 to UD-17** in `BUSINESS_RULES.md` §6).
+- 17 unresolved owner decisions (**UD-01 to UD-17** in `BUSINESS_RULES.md` §6), plus the BD-series decisions traced in `DECISION_TO_CODE_TRACEABILITY.md`.
 - 12 proposed ADRs, none accepted.
 - 53 products with unverified prices, stock, ratings, review counts, botanical data and images.
 - No automated tests in the frontend.
-- No backend exists.
+- Backend exists as a foundation: Catalogue and owner authentication are implemented; Orders, Pricing, Inventory, Payments and Daraja are not.
+- The storefront still consumes legacy catalogue data; the compatibility adapter has no runtime consumer.
 - 5 duplicated image URLs across 10 products.
 
 ## 12. Related Documents
 
-Every document in §3. The root project `README.md` covers brand and project overview.
+Every document in §3. The root project `README.md` covers brand and project overview. `DEVELOPER_HANDOVER_GUIDE.md` is the starting point for a new engineering team.
 
-## 13. Revision History
+## 13. Attribution
+
+| Role | Attribution |
+|---|---|
+| Codewriter | Donnel Muga |
+| Editor | Donnel Muga |
+| GitHub account owner | Donnelly34 (`https://github.com/Donnelly34`) |
+| Repository | Mavuno Seedlings |
+| Active branch | `feat/backend-foundation` |
+
+GitHub account ownership identifies repository hosting and maintenance; it does not independently establish legal ownership of the Mavuno business, brand or intellectual property. No additional contributors or legal arrangements are implied.
+
+## 14. Revision History
 
 | Date | Version | Author | Change |
 |---|---|---|---|
 | 2026-12-15 | 0.1 | Documentation engineer (AI) | Created the documentation index and conventions. |
+| 2026-12-19 | 0.2 | Donnel Muga | Corrected outdated phase/branch/backend status, added B1/M1/accessibility/handover inventory entries and attribution. |
+| 2026-12-19 | 0.3 | Donnel Muga | Added the final publication readiness report and three-batch manifest; corrected the version-control note. |

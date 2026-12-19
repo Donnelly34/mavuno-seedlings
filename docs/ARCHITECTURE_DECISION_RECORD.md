@@ -1,5 +1,14 @@
 # Architecture Decision Record
 
+> **Current status (17 December 2026): DRAFT register. NO ADR IS ACCEPTED.**
+>
+> **Current governing position**
+> - ADR-001 to ADR-012 all remain `Proposed`. The owner has approved several *directions* (modular monolith, PostgreSQL, REST, cookie sessions, hybrid cart), but that is not an ADR acceptance.
+> - The owner has expressed a stack preference (Fastify + TypeScript + Drizzle + PostgreSQL) and authorized B0. This is a preference/authorization, not an accepted ADR.
+> - Amendments are pending for ADR-006 (inventory), ADR-007 (payments), ADR-008 (authentication), ADR-009 (money) and ADR-010 (cart).
+> - New ADRs are proposed for payment acceptance policy, guest order access, outbox/worker fencing and catalogue publication integrity.
+> - Only the project owner may accept an ADR.
+
 **Project:** Mavuno Seedlings
 **Document:** `ARCHITECTURE_DECISION_RECORD.md`
 **Phase:** 2 onward
