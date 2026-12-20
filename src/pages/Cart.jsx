@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import ButtonLink from '../components/ui/ButtonLink';
+import ProductImage from '../components/product/ProductImage';
 import {
   iconButtonProps,
   TOUCH_TARGET_MIN,
@@ -39,7 +40,7 @@ export default function Cart() {
             <AnimatePresence>
               {items.map(item => (
                 <motion.div key={item.product.id} initial={prefersReduced ? false : { x: 50, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={prefersReduced ? false : { x: -50, opacity: 0 }} className="flex gap-4 bg-white rounded-xl p-4 shadow-sm">
-                  <img src={item.product.image} className="w-24 h-24 object-cover rounded-lg" alt={item.product.name} />
+                  <ProductImage product={item.product} className="w-24 h-24 object-cover rounded-lg" />
                   <div className="flex-1">
                     <h3 className="font-medium text-forest">{item.product.name}</h3>
                     <p className="text-sm text-soil">KES {item.product.price.toLocaleString()} / each</p>

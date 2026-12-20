@@ -6,6 +6,7 @@ import { Heart, ShoppingCart, Minus, Plus, MapPin, Truck } from 'lucide-react';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
 import StarRating from '../components/ui/StarRating';
+import ProductImage from '../components/product/ProductImage';
 import useCartStore from '../store/useCartStore';
 import useWishlistStore from '../store/useWishlistStore';
 import usePageTransition from '../hooks/usePageTransition';
@@ -65,9 +66,15 @@ export default function ProductDetail() {
         <div className="space-y-4">
           <motion.div className="aspect-square rounded-2xl overflow-hidden bg-white shadow-md">
             <AnimatePresence mode="wait">
-              <motion.img key={product.image} src={product.image} alt={product.name} className="w-full h-full object-cover" initial={prefersReduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={prefersReduced ? false : { opacity: 0 }} />
+              <motion.div key={product.id} className="h-full w-full" initial={prefersReduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={prefersReduced ? false : { opacity: 0 }}>
+                <ProductImage product={product} className="w-full h-full object-cover" eager />
+              </motion.div>
             </AnimatePresence>
           </motion.div>
+          <p className="text-xs leading-relaxed text-muted">
+            Illustrative image. Photography of current nursery stock is being
+            verified before it is presented as genuine inventory.
+          </p>
         </div>
         <div className="space-y-6">
           <div>
@@ -151,7 +158,7 @@ export default function ProductDetail() {
             {related.map(p => (
               <Link key={p.id} to={`/shop/${p.id}`} className="group">
                 <div className="bg-white rounded-xl shadow-sm p-3 hover:shadow-md transition">
-                  <img src={p.image} alt={p.name} className="w-full aspect-square object-cover rounded-lg mb-2" />
+                  <ProductImage product={p} className="w-full aspect-square object-cover rounded-lg mb-2" />
                   <p className="text-sm font-medium text-forest">{p.name}</p>
                   <p className="font-mono text-forest font-bold">KES {p.price}</p>
                 </div>

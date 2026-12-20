@@ -111,6 +111,11 @@ onClick={() => setMobileFiltersOpen((open) => !open)}
 
           <ActiveFilterChips />
 
+          <p className="mb-4 text-xs leading-relaxed text-muted">
+            Product images are illustrative until photographs of current
+            nursery stock are verified.
+          </p>
+
           <ProductGrid products={results} />
         </div>
       </div>

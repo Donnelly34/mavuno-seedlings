@@ -9,6 +9,7 @@ import useCartStore from '../../store/useCartStore';
 import useWishlistStore from '../../store/useWishlistStore';
 import StarRating from '../ui/StarRating';
 import Badge from '../ui/Badge';
+import ProductImage from './ProductImage';
 import useReducedMotion from '../../hooks/useReducedMotion';
 import {
   iconButtonProps,
@@ -81,12 +82,10 @@ export default function ProductCard({ product, variant = 'grid' }) {
           variant === 'featured' ? 'mb-5' : 'mb-3'
         }`}
       >
-        <motion.img
-          src={product.image}
-          alt={product.name}
+        <ProductImage
+          product={product}
           className="w-full aspect-square object-cover"
-          whileHover={prefersReduced ? {} : { scale: 1.08 }}
-          transition={{ duration: 0.3 }}
+          zoom={!prefersReduced}
         />
         <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-2.5 py-1 text-xs font-medium shadow-sm">
           <span aria-hidden="true">{category?.emoji}</span>
