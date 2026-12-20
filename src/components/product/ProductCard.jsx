@@ -1,7 +1,7 @@
 // src/components/product/ProductCard.jsx
 
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import { Heart, ShoppingCart, Check } from 'lucide-react';
 
@@ -17,7 +17,7 @@ import {
 } from '../../design/accessibility/interaction';
 import { CATEGORIES } from '../../data/products';
 
-export default function ProductCard({ product, variant = 'grid' }) {
+export default memo(function ProductCard({ product, variant = 'grid' }) {
   const addItem = useCartStore((s) => s.addItem);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const isWishlisted = useWishlistStore((s) => s.isWishlisted(product.id));
@@ -46,7 +46,6 @@ export default function ProductCard({ product, variant = 'grid' }) {
 
   return (
     <motion.div
-      layout={!prefersReduced}
       initial={prefersReduced ? false : { opacity: 0, y: 8 }}
       animate={prefersReduced ? false : { opacity: 1, y: 0 }}
       exit={prefersReduced ? false : { opacity: 0, y: 8 }}
@@ -87,7 +86,7 @@ export default function ProductCard({ product, variant = 'grid' }) {
           className="w-full aspect-square object-cover"
           zoom={!prefersReduced}
         />
-        <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-white/90 backdrop-blur-sm rounded-full px-2.5 py-1 text-xs font-medium shadow-sm">
+        <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-white/95 rounded-full px-2.5 py-1 text-xs font-medium shadow-sm">
           <span aria-hidden="true">{category?.emoji}</span>
           <span className="text-ink text-[11px]">{category?.label}</span>
         </div>
@@ -153,4 +152,4 @@ export default function ProductCard({ product, variant = 'grid' }) {
       </div>
     </motion.div>
   );
-}
+});

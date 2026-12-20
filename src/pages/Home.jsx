@@ -79,7 +79,7 @@ export default function Home() {
           </motion.div>
           <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-2 gap-4">
             {CATEGORIES.slice(0, 4).map((cat) => (
-              <motion.div key={cat.id} variants={itemVariants} className="aspect-square rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 flex flex-col items-center justify-center gap-2 text-center p-4">
+              <motion.div key={cat.id} variants={itemVariants} className="aspect-square rounded-2xl bg-white/10 border border-white/10 flex flex-col items-center justify-center gap-2 text-center p-4">
                 <span className="text-4xl">{cat.emoji}</span>
                 <span className="text-ivory text-sm font-medium">{cat.label}</span>
               </motion.div>

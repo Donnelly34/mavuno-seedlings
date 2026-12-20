@@ -136,7 +136,7 @@ export default function Navbar() {
 
   return (
     <motion.nav
-    className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+    className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
       solidNavbar ? navbarGlass : navbarTransparent
     }`}
     aria-label="Primary navigation"

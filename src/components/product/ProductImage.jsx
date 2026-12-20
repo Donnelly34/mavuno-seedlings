@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 
 import { getProductImageUrl } from '../../data/productImages';
 
@@ -63,15 +62,13 @@ export default function ProductImage({
   }
 
   return (
-    <motion.img
+    <img
       src={src}
       alt={`Illustrative image of ${product.name}`}
-      className={className}
+      className={`${className}${zoom ? ' transition-transform duration-300 group-hover:scale-105' : ''}`}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       onError={() => setFailed(true)}
-      whileHover={zoom ? { scale: 1.08 } : undefined}
-      transition={zoom ? { duration: 0.3 } : undefined}
     />
   );
 }

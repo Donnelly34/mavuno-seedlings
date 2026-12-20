@@ -39,7 +39,7 @@ export default function Shop() {
 type="button"
 aria-expanded={mobileFiltersOpen}
 aria-controls="mobile-filter-panel"
-className="sticky top-20 z-40 -mx-5 mb-4 flex items-center gap-2 border-b border-forest/10 bg-white/90 px-5 py-3 font-medium text-forest shadow-sm backdrop-blur-xl sm:-mx-8 sm:px-8 lg:hidden"
+className="sticky top-20 z-40 -mx-5 mb-4 flex items-center gap-2 border-b border-forest/10 bg-white/95 px-5 py-3 font-medium text-forest shadow-sm sm:-mx-8 sm:px-8 lg:hidden"
 onClick={() => setMobileFiltersOpen((open) => !open)}
 
 >

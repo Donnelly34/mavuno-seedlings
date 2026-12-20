@@ -5,7 +5,7 @@
 // navbar edge reads clearly regardless of what's scrolling behind it,
 // on any of the five themes.
 export const navbarGlass =
-  'backdrop-blur-md backdrop-saturate-140 ' +
+  'backdrop-blur-sm ' +
   'bg-[color-mix(in_srgb,var(--color-text)_78%,transparent)] ' +
   'border-b border-[color-mix(in_srgb,var(--color-accent)_39%,transparent)] ' +
   'shadow-[0_8px_24px_color-mix(in_srgb,var(--color-text)_39%,transparent)]';

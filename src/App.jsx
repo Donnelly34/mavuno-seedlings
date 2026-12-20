@@ -161,7 +161,9 @@ function AnimatedRoutes() {
         : titles[location.pathname] ?? 'Mavuno Seedlings';
 
     if (!location.hash) {
-      window.scrollTo(0, 0);
+      // Instant, not the global smooth scroll: a route change from deep in a
+      // 31,000 px catalogue must not animate back to the top.
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [location.pathname, location.hash]);
 
