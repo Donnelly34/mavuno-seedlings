@@ -51,6 +51,11 @@ export async function buildServer(
       callback(null, false);
     },
     credentials: true,
+    // Explicit allow-list: the admin SPA updates catalogue products and
+    // publication with PATCH. Do not rely on library defaults here.
+    methods: ['GET', 'HEAD', 'POST', 'PATCH', 'OPTIONS'],
+    // Allow the SPA to read operational metadata on cross-origin responses.
+    exposedHeaders: ['retry-after', 'x-request-id'],
   });
 
   registerErrorHandler(app);

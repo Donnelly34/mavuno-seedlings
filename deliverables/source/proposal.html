@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mavuno Fruit Seedlings — Digital Platform Acquisition Proposal</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  :root {
+    --forest: #1B2E1F;
+    --forest-2: #243B29;
+    --leaf: #4A7C59;
+    --gold: #C9A45C;
+    --clay: #B08968;
+    --ivory: #F8F5EE;
+    --sand: #EFE8DA;
+    --ink: #232720;
+    --muted: #6C7266;
+    --line: #D9D2C2;
+    --display: Georgia, 'Times New Roman', serif;
+    --body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --mono: Consolas, 'Courier New', monospace;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #D8D5CC; color: var(--ink); font-family: var(--body); font-size: 10.2pt; line-height: 1.55; }
+  .page {
+    width: 210mm; height: 297mm; background: var(--ivory); margin: 0 auto;
+    padding: 15mm 17mm 13mm; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 4mm 12mm rgba(0,0,0,.18); } }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+
+  .page-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .35mm solid var(--line); padding-bottom: 3mm; }
+  .brand { font-family: var(--display); font-size: 12pt; letter-spacing: .04em; color: var(--forest); }
+  .brand em { font-style: italic; color: var(--leaf); }
+  .section-label { font-family: var(--mono); font-size: 7.2pt; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .page-foot { position: absolute; left: 17mm; right: 17mm; bottom: 8mm; display: flex; justify-content: space-between; border-top: .25mm solid var(--line); padding-top: 2.5mm; font-family: var(--mono); font-size: 6.6pt; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .pageno { color: var(--forest); font-weight: bold; }
+
+  .kicker { font-family: var(--mono); font-size: 7.4pt; letter-spacing: .22em; text-transform: uppercase; color: var(--leaf); margin: 0 0 4mm; }
+  .kicker--gold { color: var(--gold); }
+  h1, h2, h3, h4 { font-family: var(--display); font-weight: normal; color: var(--forest); margin: 0; }
+  h2 { font-size: 26pt; line-height: 1.04; letter-spacing: -.015em; }
+  h3 { font-size: 13.5pt; line-height: 1.15; }
+  h4 { font-size: 11pt; }
+  .lede { font-size: 11.6pt; line-height: 1.5; color: #3C443A; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.4pt; line-height: 1.5; }
+  .tiny { font-size: 7.2pt; line-height: 1.45; }
+  .mono { font-family: var(--mono); }
+  .gold { color: var(--gold); }
+  .leaf { color: var(--leaf); }
+  .rule { height: .3mm; background: var(--line); margin: 5mm 0; }
+  .mt2 { margin-top: 2mm; } .mt4 { margin-top: 4mm; } .mt6 { margin-top: 6mm; } .mt8 { margin-top: 8mm; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+
+  .stat { border: .3mm solid var(--line); border-radius: 2.5mm; padding: 4mm; background: #fff; }
+  .stat strong { display: block; font-family: var(--display); font-size: 17pt; color: var(--forest); line-height: 1; }
+  .stat span { display: block; margin-top: 2mm; font-family: var(--mono); font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  .card { background: #fff; border: .3mm solid var(--line); border-radius: 2.5mm; padding: 5mm; }
+  .card--sand { background: var(--sand); border-color: #E0D6C2; }
+  .card--forest { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+  .card--forest h3, .card--forest h4 { color: var(--ivory); }
+  .card--forest .muted { color: rgba(248,245,238,.68); }
+
+  .pill { display: inline-block; border: .3mm solid var(--line); border-radius: 999px; padding: 1.2mm 3mm; font-family: var(--mono); font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .pill--demo { border-color: #D8B98F; background: #FBF1E3; color: #8A5A2B; }
+  .pill--live { border-color: #A9C3AE; background: #EAF2EB; color: #2F5C3B; }
+
+  ul.clean { margin: 0; padding: 0; list-style: none; }
+  ul.clean li { position: relative; padding-left: 5mm; margin-bottom: 2.2mm; }
+  ul.clean li::before { content: ''; position: absolute; left: 0; top: 1.6mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--leaf); }
+  ul.clean li.no::before { background: var(--clay); }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 3mm; }
+  ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: .3mm; font-family: var(--mono); font-size: 7pt; color: var(--gold); letter-spacing: .08em; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { font-family: var(--mono); font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 2.2mm 2mm; border-bottom: .3mm solid var(--line); font-weight: normal; }
+  td { padding: 2.2mm 2mm; border-bottom: .25mm solid #E8E2D5; vertical-align: top; font-size: 8.6pt; }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--forest); }
+
+  .shot { border: .3mm solid var(--line); border-radius: 2mm; overflow: hidden; background: #fff; position: relative; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .shot--wide { height: 74mm; }
+  .shot--page { height: 88mm; }
+  .shot--half { height: 48mm; }
+  .shot--strip { height: 34mm; }
+  .caption { margin-top: 2mm; font-family: var(--mono); font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 4mm; }
+
+  .diagram { border: .3mm solid var(--line); border-radius: 2.5mm; padding: 5mm; background: #fff; }
+  .diagram-row { display: flex; align-items: center; gap: 3mm; }
+  .node { flex: 1; border: .3mm solid #C9D3C6; background: #F3F7F1; border-radius: 2mm; padding: 3mm; text-align: center; }
+  .node strong { display: block; font-family: var(--display); font-size: 9.5pt; color: var(--forest); }
+  .node span { display: block; margin-top: 1mm; font-size: 6.8pt; color: var(--muted); line-height: 1.35; }
+  .node--api { background: #EEF3EA; border-color: #A9C3AE; }
+  .node--db { background: var(--forest); border-color: var(--forest); }
+  .node--db strong { color: var(--ivory); } .node--db span { color: rgba(248,245,238,.7); }
+  .node--future { background: #FBF8F2; border-style: dashed; border-color: #CFC4AE; }
+  .arrow { font-family: var(--mono); color: var(--gold); font-size: 12pt; }
+  .diagram-note { margin-top: 3mm; font-family: var(--mono); font-size: 6.2pt; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+
+  .journey { display: flex; align-items: stretch; gap: 0; }
+  .j-step { flex: 1; border: .3mm solid var(--line); background: #fff; padding: 3mm 2mm; text-align: center; font-size: 7.4pt; line-height: 1.3; color: var(--ink); }
+  .j-step strong { display: block; font-family: var(--mono); font-size: 6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--leaf); margin-bottom: 1.2mm; }
+  .j-step--demo { background: #FBF1E3; border-color: #D8B98F; }
+  .j-step--future { background: #F7F7F3; border-style: dashed; color: var(--muted); }
+  .j-arrow { width: 6mm; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 9pt; }
+
+  .cover { background: var(--forest); color: var(--ivory); padding: 18mm 17mm 14mm; }
+  .cover .brand, .cover h1 { color: var(--ivory); }
+  .cover .brand em { color: #A9C3AE; }
+  .cover-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .3mm solid rgba(248,245,238,.22); padding-bottom: 4mm; }
+  .cover-meta { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: rgba(248,245,238,.65); }
+  .cover-main { margin-top: 26mm; }
+  .cover h1 { font-size: 50pt; line-height: .95; letter-spacing: -.02em; margin: 6mm 0 7mm; }
+  .cover-sub { max-width: 125mm; font-size: 13pt; line-height: 1.45; color: rgba(248,245,238,.82); font-family: var(--display); }
+  .cover-price { margin-top: 11mm; display: inline-flex; align-items: baseline; gap: 5mm; border-top: .3mm solid var(--gold); padding-top: 4mm; }
+  .cover-price span { font-family: var(--mono); font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .cover-price strong { font-family: var(--display); font-size: 22pt; color: var(--ivory); font-weight: normal; }
+  .cover-strip { position: absolute; left: 17mm; right: 17mm; bottom: 26mm; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 3mm; }
+  .cover-strip .shot { border-color: rgba(248,245,238,.25); height: 42mm; }
+  .cover-strip .shot img { opacity: .92; }
+  .cover-caption { position: absolute; left: 17mm; right: 17mm; bottom: 19mm; font-family: var(--mono); font-size: 6.2pt; letter-spacing: .1em; text-transform: uppercase; color: rgba(248,245,238,.5); }
+  .cover-foot { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 6.4pt; letter-spacing: .1em; text-transform: uppercase; color: rgba(248,245,238,.55); border-top: .25mm solid rgba(248,245,238,.2); padding-top: 3mm; }
+
+  .big-price { font-family: var(--display); font-size: 46pt; line-height: 1; color: var(--forest); letter-spacing: -.02em; }
+  .price-label { font-family: var(--mono); font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  .quote { font-family: var(--display); font-size: 20pt; line-height: 1.25; color: var(--forest); }
+  .quote-small { font-family: var(--display); font-size: 13pt; line-height: 1.4; color: var(--forest); }
+  .pillar { background: #fff; border: .3mm solid var(--line); border-radius: 2.5mm; padding: 4.5mm; }
+  .pillar .num { font-family: var(--mono); font-size: 7pt; color: var(--gold); letter-spacing: .14em; }
+  .pillar h3 { font-size: 11.5pt; margin: 1.5mm 0 1.5mm; }
+  .pillar p { margin: 0; font-size: 8pt; line-height: 1.45; color: var(--muted); }
+  .note { border-left: .8mm solid var(--gold); background: #FBF7EE; padding: 3mm 4mm; font-size: 8pt; line-height: 1.45; color: #4A4A3E; }
+  .status-word { font-family: var(--mono); font-size: 6.2pt; letter-spacing: .1em; text-transform: uppercase; padding: 1mm 2mm; border-radius: 999px; white-space: nowrap; }
+  .status-now { background: #EAF2EB; color: #2F5C3B; border: .25mm solid #A9C3AE; }
+  .status-next { background: #FBF1E3; color: #8A5A2B; border: .25mm solid #D8B98F; }
+  .status-owner { background: #EFEDE7; color: #5A5F55; border: .25mm solid #CFC9BC; }
+</style>
+</head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page cover">
+  <div class="cover-top">
+    <span class="brand">Mavuno <em>Seedlings</em></span>
+    <span class="cover-meta">Acquisition proposal · December 2026</span>
+  </div>
+  <div class="cover-main">
+    <p class="kicker kicker--gold">Digital Platform Acquisition Proposal</p>
+    <h1>Mavuno<br/>Fruit Seedlings</h1>
+    <p class="cover-sub">A dedicated digital commerce platform for an established fruit-seedling business.</p>
+    <div class="cover-price">
+      <span>One-time acquisition</span>
+      <strong>KSh 170,000</strong>
+    </div>
+  </div>
+  <div class="cover-strip">
+    <div class="shot"><img src="../assets/home-desktop.png" alt="Mavuno storefront homepage" /></div>
+    <div class="shot"><img src="../assets/shop-desktop.png" alt="Mavuno product catalogue" /></div>
+    <div class="shot"><img src="../assets/product-desktop.png" alt="Mavuno product detail page" /></div>
+  </div>
+  <div class="cover-caption">Actual platform interface · illustrative catalogue photography</div>
+  <div class="cover-foot">
+    <span>Prepared for Mavuno Fruit Seedlings</span>
+    <span>Syokimau · Katani Road · Kenya</span>
+  </div>
+</section>
+
+<!-- 02 EXECUTIVE SUMMARY -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">02 · Executive summary</span></header>
+  <p class="kicker mt6">The proposition in one minute</p>
+  <h2>An existing digital platform, ready to be acquired and developed around your nursery.</h2>
+  <p class="lede mt4">Mavuno Seedlings is a custom-developed digital commerce platform for a Kenyan fruit-seedling nursery: a premium storefront, a structured catalogue of 53 varieties, cart and wishlist, a clearly labelled checkout demonstration, and an engineered backend foundation for catalogue management, owner authentication and future commerce.</p>
+  <p class="mt2">Mavuno Fruit Seedlings already has a customer-facing presence through Facebook and WhatsApp ordering. This proposal offers the business the opportunity to <strong>acquire</strong> that platform outright, rather than commission the initial build from zero.</p>
+  <div class="four-col mt6">
+    <div class="stat"><strong style="white-space:nowrap;font-size:14.5pt">KSh 170,000</strong><span>One-time acquisition</span></div>
+    <div class="stat"><strong>60 days</strong><span>Complimentary support</span></div>
+    <div class="stat"><strong>53</strong><span>Catalogue products</span></div>
+    <div class="stat"><strong>10</strong><span>Plant categories</span></div>
+  </div>
+  <div class="two-col mt6">
+    <div class="card card--sand">
+      <p class="kicker">What you acquire</p>
+      <ul class="clean small">
+        <li>The custom storefront and source code.</li>
+        <li>Applicable project-specific intellectual property.</li>
+        <li>Backend foundation, database schema and migrations.</li>
+        <li>Documentation, test infrastructure and handover.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="kicker">What happens next</p>
+      <p class="small" style="margin:0">After a signed agreement, cleared payment and handover, the platform is yours to operate and to continue developing with any developer you choose. The 60-day support period covers the transition.</p>
+      <p class="small muted mt2" style="margin-bottom:0">Hosting, domain, payment-provider and other third-party costs are funded by the buyer.</p>
+    </div>
+  </div>
+  <div class="note mt6">The acquisition is a one-time transfer of the agreed platform. It is not a subscription, rental or hosting package, and it does not include future development unless separately agreed.</div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">02</span></footer>
+</section>
+
+<!-- 03 UNDERSTANDING THE BUSINESS -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">03 · The business</span></header>
+  <p class="kicker mt6">Recognition</p>
+  <h2>We understand that this is an established business, not a new idea.</h2>
+  <p class="lede mt4">Mavuno Fruit Seedlings is a Kenyan fruit-seedling nursery operating from Syokimau, Katani Road. It already sells through familiar channels that its customers use every day.</p>
+  <div class="two-col mt6">
+    <div class="card">
+      <p class="kicker">Business profile</p>
+      <table>
+        <tr><td class="muted" style="width:28mm">Business</td><td><strong>Mavuno Fruit Seedlings</strong></td></tr>
+        <tr><td class="muted">Location</td><td>Syokimau, Katani Road, Kenya</td></tr>
+        <tr><td class="muted">Phone</td><td>+254 703 596 516</td></tr>
+        <tr><td class="muted">Email</td><td>kinvaloise@yahoo.com</td></tr>
+        <tr><td class="muted">Facebook</td><td>Mavuno Fruit Seedlings</td></tr>
+        <tr><td class="muted">Commerce today</td><td>Facebook presence and WhatsApp ordering</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card card--forest">
+        <p class="kicker kicker--gold">What the existing presence shows</p>
+        <ul class="clean" style="color:rgba(248,245,238,.9)">
+          <li>An active customer-facing social channel.</li>
+          <li>An advertised nursery catalogue and published prices.</li>
+          <li>WhatsApp ordering and customer conversations.</li>
+          <li>Delivery availability and planting guidance.</li>
+          <li>A physical business location and after-sale support.</li>
+        </ul>
+      </div>
+      <p class="tiny muted mt2">Context supplied for this proposal. Approximate social indicators (about 5.9K followers and 2.2K reactions on a displayed post, as observed by the developer) are not audited business metrics and do not represent customers, sales or revenue.</p>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div>
+      <h3>The existing relationship</h3>
+      <p class="small">The platform was designed around a fruit-seedling nursery, and its catalogue and product purpose closely correspond with the Mavuno Fruit Seedlings offering. The developer understands the Facebook business to belong to the family of the prospective buyer, based on confirmation from the buyer's son.</p>
+    </div>
+    <div>
+      <h3>What this proposal does not claim</h3>
+      <p class="small">It does not claim that the platform is already integrated into the nursery's operations, that the business has audited revenue, or that social-media followers translate into sales. The platform is an existing digital asset; the nursery is an existing business. This proposal is about bringing them together.</p>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">03</span></footer>
+</section>
+
+<!-- 04 DIGITAL OPPORTUNITY -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">04 · The opportunity</span></header>
+  <p class="kicker mt6">Opportunity</p>
+  <h2>From social conversation to a structured product experience.</h2>
+  <p class="lede mt4">Facebook and WhatsApp are excellent for discovery and conversation. A dedicated storefront adds a durable, structured place where a customer can browse every variety, compare growing information and build a basket at their own pace.</p>
+  <div class="mt6">
+    <p class="kicker">Today · conversation-led</p>
+    <div class="journey">
+      <div class="j-step"><strong>Discover</strong>Facebook page or referral</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step"><strong>Enquire</strong>WhatsApp message</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step"><strong>Agree</strong>Manual price and availability</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step"><strong>Arrange</strong>Delivery or pickup</div>
+    </div>
+  </div>
+  <div class="mt6">
+    <p class="kicker">With a dedicated storefront · the platform today</p>
+    <div class="journey">
+      <div class="j-step"><strong>Discover</strong>Storefront link</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step"><strong>Browse</strong>53 products · 10 categories</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step"><strong>Inspect</strong>Growing guidance and climate fit</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step"><strong>Select</strong>Cart and wishlist</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step j-step--demo"><strong>Checkout</strong>Demonstration only</div>
+      <div class="j-arrow">→</div>
+      <div class="j-step j-step--future"><strong>Fulfil</strong>Future operational processing</div>
+    </div>
+  </div>
+  <div class="two-col mt8">
+    <div class="card">
+      <h3>What the storefront adds</h3>
+      <ul class="clean small">
+        <li>A complete catalogue visible at any time.</li>
+        <li>Search and filtering by category, price, climate, tag and stock.</li>
+        <li>Consistent product information and growing guides.</li>
+        <li>A cart and wishlist that persist on the customer's device.</li>
+        <li>A brand-owned destination that is not limited by a social feed.</li>
+      </ul>
+    </div>
+    <div class="card card--sand">
+      <h3>What remains a demonstration</h3>
+      <p class="small" style="margin-top:0">The checkout experience is intentionally a demonstration: it walks through contact, delivery and payment screens but does not create a real order or take payment. Live payment, order processing and fulfilment are next-stage activities, clearly separated from what is being acquired.</p>
+      <span class="pill pill--demo">Checkout · demonstration</span>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">04</span></footer>
+</section>
+
+<!-- 05 INTRODUCING THE PLATFORM -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">05 · The platform</span></header>
+  <p class="kicker mt6">Solution</p>
+  <h2>A premium, editorial storefront built for a horticultural brand.</h2>
+  <p class="lede mt4">The interface treats seedlings as curated products rather than agricultural commodities: generous whitespace, confident typography, botanical colour and a clear path from discovery to selection.</p>
+  <div class="shot shot--page mt6"><img src="../assets/home-desktop.png" alt="Mavuno homepage" /></div>
+  <div class="caption"><span>Actual interface · homepage · 1280 px capture</span><span>Mavuno Seedlings</span></div>
+  <div class="three-col mt6">
+    <div><h4>Brand-led design</h4><p class="small muted">A token-driven design system with theme support, not a generic template.</p></div>
+    <div><h4>Customer-first structure</h4><p class="small muted">Home, catalogue, product detail, cart, wishlist and checkout in one coherent journey.</p></div>
+    <div><h4>Built to travel</h4><p class="small muted">Responsive layouts verified from 320 px mobile to 1280 px desktop.</p></div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">05</span></footer>
+</section>
+
+<!-- 06 CATALOGUE -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">06 · The catalogue</span></header>
+  <p class="kicker mt6">Product discovery</p>
+  <h2>Fifty-three varieties, organised into ten clear categories.</h2>
+  <div class="shot shot--page mt4"><img src="../assets/shop-desktop.png" alt="Mavuno shop page" /></div>
+  <div class="caption"><span>Actual interface · Shop · 1280 px capture</span><span>Catalogue</span></div>
+  <div class="four-col mt6">
+    <div class="stat"><strong>53</strong><span>Seedling products</span></div>
+    <div class="stat"><strong>10</strong><span>Categories</span></div>
+    <div class="stat"><strong>5</strong><span>Filter dimensions</span></div>
+    <div class="stat"><strong>4</strong><span>Sort options</span></div>
+  </div>
+  <div class="two-col mt6">
+    <div>
+      <h4>Discovery that scales</h4>
+      <ul class="clean small">
+        <li>Category browsing across avocados, mangoes, apples, citrus, berries, bananas, passion and climbing fruits, nuts, stone fruits and tropical fruits.</li>
+        <li>Search by product or botanical name.</li>
+        <li>Filters for category, price, climate zone, tag and stock.</li>
+        <li>Sorting by featured order, price and rating.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Owned and structured</h4>
+      <p class="small">Unlike a social feed, the catalogue is a structured, owned dataset: each product has a name, botanical name, category, description, growing guide, delivery height, climate zones, tags and imagery. The same structure is what makes future inventory, pricing and order integrations possible.</p>
+      <p class="tiny muted">Product images are illustrative until nursery photography is verified. Prices, stock and ratings shown in the demonstration catalogue await owner verification.</p>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">06</span></footer>
+</section>
+
+<!-- 07 PRODUCT EXPERIENCE -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">07 · Product detail</span></header>
+  <p class="kicker mt6">Product experience</p>
+  <h2>Every variety gets a page that can actually answer questions.</h2>
+  <div class="shot shot--page mt4"><img src="../assets/product-desktop.png" alt="Mavuno product detail page" /></div>
+  <div class="caption"><span>Actual interface · Hass Avocado · 1280 px capture</span><span>Product detail</span></div>
+  <div class="three-col mt6">
+    <div class="card">
+      <h4>Product information</h4>
+      <p class="small muted" style="margin-bottom:0">Name, botanical name, price, stock indicator, rating and category, with climate-zone suitability.</p>
+    </div>
+    <div class="card">
+      <h4>Growing guidance</h4>
+      <p class="small muted" style="margin-bottom:0">Description, growing guide, delivery height and delivery information in accessible tabs.</p>
+    </div>
+    <div class="card">
+      <h4>Buying actions</h4>
+      <p class="small muted" style="margin-bottom:0">Quantity selection, add to cart and wishlist, plus related seedlings from the same category.</p>
+    </div>
+  </div>
+  <div class="note mt6">The product photograph is labelled as illustrative. Photographs of current nursery stock, verified prices and horticultural details must be supplied by the business before the catalogue is treated as confirmed inventory.</div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">07</span></footer>
+</section>
+
+<!-- 08 SHOPPING EXPERIENCE -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">08 · Shopping</span></header>
+  <p class="kicker mt6">The shopping experience</p>
+  <h2>A working basket, a saved wishlist and a checkout you can walk through.</h2>
+  <div class="two-col mt4">
+    <div>
+      <div class="shot shot--half"><img src="../assets/cart-desktop.png" alt="Mavuno cart" /></div>
+      <div class="caption"><span>Cart · quantities and totals</span></div>
+    </div>
+    <div>
+      <div class="shot shot--half"><img src="../assets/wishlist-desktop.png" alt="Mavuno wishlist" /></div>
+      <div class="caption"><span>Wishlist · saved on the device</span></div>
+    </div>
+  </div>
+  <div class="mt6">
+    <div class="shot shot--half"><img src="../assets/checkout-desktop.png" alt="Mavuno checkout demonstration" /></div>
+    <div class="caption"><span>Checkout · four-step demonstration</span><span class="pill pill--demo">Demonstration</span></div>
+  </div>
+  <div class="two-col mt4">
+    <div>
+      <h4>Working today</h4>
+      <ul class="clean small">
+        <li>Persistent cart with quantity management and removal.</li>
+        <li>Persistent wishlist saved on the customer's device.</li>
+        <li>Four-step checkout interface with contact, delivery and payment screens.</li>
+        <li>Responsive navigation across every route.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Deliberately not claimed</h4>
+      <ul class="clean small">
+        <li class="no">No live payment is processed.</li>
+        <li class="no">No order is persisted or sent to a fulfilment system.</li>
+        <li class="no">Delivery pricing is illustrative until the business approves rates.</li>
+      </ul>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">08</span></footer>
+</section>
+
+<!-- 09 ENGINEERING FOUNDATION -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">09 · Engineering</span></header>
+  <p class="kicker mt6">Engineering substance</p>
+  <h2>Not just a storefront: an application, an API and a database.</h2>
+  <p class="lede mt4">The platform is a modern React application backed by a TypeScript modular-monolith API and a PostgreSQL database. The foundation is engineered so that future commerce modules can be added without replacing the core.</p>
+  <div class="diagram mt6">
+    <div class="diagram-row">
+      <div class="node"><strong>Customer browser</strong><span>React 19 · Vite · Tailwind CSS<br/>Zustand · React Router · Framer Motion</span></div>
+      <div class="arrow">→</div>
+      <div class="node node--api"><strong>REST API</strong><span>Fastify 5 · TypeScript · Zod validation<br/>CORS · Helmet · structured logging</span></div>
+      <div class="arrow">→</div>
+      <div class="node node--db"><strong>PostgreSQL</strong><span>Drizzle ORM · versioned migrations<br/>Catalogue · sessions · audit events</span></div>
+    </div>
+    <div class="diagram-row mt4">
+      <div class="node"><strong>Identity module</strong><span>Owner authentication · sessions · CSRF</span></div>
+      <div class="node"><strong>Catalogue module</strong><span>Products · categories · media · publication · verification</span></div>
+      <div class="node node--future"><strong>Future modules</strong><span>Pricing · Inventory · Orders · Payments</span></div>
+    </div>
+    <p class="diagram-note">Implemented foundation shown in solid outlines · future commerce modules are dashed and not included</p>
+  </div>
+  <div class="two-col mt6">
+    <div class="card">
+      <h4>Front end</h4>
+      <p class="small muted" style="margin-bottom:0">React single-page application with route-level code splitting, a token-driven design system, client state through Zustand, device-local persistence and a responsive Tailwind layout.</p>
+    </div>
+    <div class="card">
+      <h4>Back end</h4>
+      <p class="small muted" style="margin-bottom:0">Node.js and TypeScript API organised as a modular monolith: domain, application, infrastructure and HTTP layers; PostgreSQL through Drizzle ORM; migrations applied as a controlled deployment step.</p>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">09</span></footer>
+</section>
+
+<!-- 10 SECURITY -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">10 · Security & testing</span></header>
+  <p class="kicker mt6">Security, reliability and testing</p>
+  <h2>Owner access designed with the basics done properly.</h2>
+  <div class="two-col mt4">
+    <div class="card">
+      <h4>Authentication and sessions</h4>
+      <ul class="clean small">
+        <li>Single owner account, configured explicitly; no default password.</li>
+        <li>Passwords hashed with scrypt and compared in constant time.</li>
+        <li>Opaque session tokens; only SHA-256 hashes are stored.</li>
+        <li>HttpOnly, SameSite session cookies; Secure in production.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Request protection</h4>
+      <ul class="clean small">
+        <li>CSRF protection on state-changing administrative requests.</li>
+        <li>Login rate limiting to slow repeated attempts.</li>
+        <li>Server-side owner authorization; the client is never trusted.</li>
+        <li>Validated inputs, allow-listed CORS and security headers.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="two-col mt4">
+    <div class="card">
+      <h4>Operational hygiene</h4>
+      <ul class="clean small">
+        <li>RFC 9457 error responses without internal details.</li>
+        <li>Log redaction for credentials, tokens, cookies and customer data.</li>
+        <li>Environment validation at startup.</li>
+        <li>Health endpoints and graceful shutdown.</li>
+      </ul>
+    </div>
+    <div class="card card--sand">
+      <h4>Testing evidence</h4>
+      <div class="four-col" style="grid-template-columns:1fr 1fr;gap:3mm">
+        <div class="stat" style="background:transparent"><strong>44</strong><span>Unit tests passed</span></div>
+        <div class="stat" style="background:transparent"><strong>29</strong><span>Integration tests passed</span></div>
+      </div>
+      <p class="tiny muted mt2" style="margin-bottom:0">Typecheck and production build passed. Runtime dependency audit reported zero vulnerabilities at the time of preparation. Verified in a development environment; this is not a security certification or a production penetration test.</p>
+    </div>
+  </div>
+  <div class="note mt6">The login limiter is process-local: it is appropriate for a single server instance, but a shared limiter is recommended if the service scales horizontally.</div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">10</span></footer>
+</section>
+
+<!-- 11 WHAT YOU ACQUIRE -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">11 · What you acquire</span></header>
+  <p class="kicker mt6">The acquisition</p>
+  <h2>What the business receives.</h2>
+  <div class="two-col mt4">
+    <div>
+      <ul class="clean">
+        <li><strong>Custom storefront</strong> — the full React front end across eight routes.</li>
+        <li><strong>Source code</strong> for the agreed custom platform.</li>
+        <li><strong>Project-specific intellectual property</strong> rights, as set out in the acquisition agreement.</li>
+        <li><strong>Backend foundation</strong> including catalogue services and owner authentication.</li>
+        <li><strong>Database schema and migrations</strong> for the implemented modules.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="clean">
+        <li><strong>Documentation</strong> including architecture, handover and deployment preparation.</li>
+        <li><strong>Test infrastructure</strong> with unit and PostgreSQL integration suites.</li>
+        <li><strong>CI workflows</strong> for the backend build and test pipeline.</li>
+        <li><strong>Handover materials</strong> and technical transition guidance.</li>
+        <li><strong>60 days of complimentary support</strong> after cleared payment and formal handover.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card card--forest mt6">
+    <h3>What is not transferred</h3>
+    <p class="small" style="margin:0;color:rgba(248,245,238,.85)">Open-source libraries, third-party fonts, external services, APIs and other licensed materials remain subject to their own licences and are not owned or transferred by this acquisition. The buyer receives the custom platform and project-specific rights, not exclusive ownership of third-party components.</p>
+  </div>
+  <div class="two-col mt4">
+    <div class="card">
+      <h4>Third-party examples</h4>
+      <p class="small muted" style="margin-bottom:0">React, Fastify, Drizzle, PostgreSQL, Tailwind CSS, Framer Motion and Google Fonts each carry their own licence terms.</p>
+    </div>
+    <div class="card">
+      <h4>Buyer-funded services</h4>
+      <p class="small muted" style="margin-bottom:0">Hosting, domain, database, payment gateways, messaging and other operational services are funded by the buyer unless separately agreed.</p>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">11</span></footer>
+</section>
+
+<!-- 12 CURRENT STATUS -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">12 · Platform status</span></header>
+  <p class="kicker mt6">Honest status</p>
+  <h2>What exists today, and what the next stage completes.</h2>
+  <p class="small muted">The acquisition is of an existing platform and engineered foundation. It is not a claim that the nursery is already operating on it.</p>
+  <table class="mt4">
+    <thead><tr><th>Area</th><th>Today</th><th>Next stage</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Production deployment</strong></td><td>Backend runs in development and CI; no production deployment</td><td><span class="status-word status-next">Deployment</span></td></tr>
+      <tr><td><strong>Checkout</strong></td><td>Four-step demonstration; no real order created</td><td><span class="status-word status-next">Live commerce</span></td></tr>
+      <tr><td><strong>Payments</strong></td><td>No live payment processing; M-Pesa integration outstanding</td><td><span class="status-word status-next">Integration</span></td></tr>
+      <tr><td><strong>Orders and fulfilment</strong></td><td>No operational order workflow</td><td><span class="status-word status-next">Development</span></td></tr>
+      <tr><td><strong>Inventory</strong></td><td>No live stock synchronisation with the nursery</td><td><span class="status-word status-next">Integration</span></td></tr>
+      <tr><td><strong>Catalogue data</strong></td><td>53 products present; prices, stock, reviews, images and horticultural details require owner verification</td><td><span class="status-word status-owner">Owner input</span></td></tr>
+      <tr><td><strong>Delivery</strong></td><td>Demonstration pricing; coverage, charges and timelines need confirmation</td><td><span class="status-word status-owner">Owner input</span></td></tr>
+      <tr><td><strong>Customer accounts</strong></td><td>Not implemented; no customer notifications</td><td><span class="status-word status-next">Development</span></td></tr>
+      <tr><td><strong>Business operations</strong></td><td>Policies, payment arrangements and inventory data must be provided by the buyer</td><td><span class="status-word status-owner">Owner input</span></td></tr>
+    </tbody>
+  </table>
+  <div class="two-col mt4">
+    <div class="note">The platform provides the digital foundation and an honest demonstration of the customer experience. The remaining work concerns production deployment and integration with the buyer's real operations.</div>
+    <div class="shot shot--strip"><img src="../assets/project-status-desktop.png" alt="Project status page" /></div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">12</span></footer>
+</section>
+
+<!-- 13 WHY IT MAKES SENSE -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">13 · Commercial logic</span></header>
+  <p class="kicker mt6">Why acquire existing work</p>
+  <h2>You are not paying to start. You are acquiring what already exists.</h2>
+  <p class="quote-small mt4" style="max-width:150mm">“You're not paying me to start building your digital platform. You're acquiring one that has already been designed, engineered and prepared for the next stage of your business.”</p>
+  <div class="three-col mt6">
+    <div class="pillar"><span class="num">01</span><h3>Existing product</h3><p>A working storefront with real customer-facing functionality, not a concept or a template.</p></div>
+    <div class="pillar"><span class="num">02</span><h3>Business relevance</h3><p>The catalogue structure and seedling purpose closely correspond with Mavuno Fruit Seedlings itself.</p></div>
+    <div class="pillar"><span class="num">03</span><h3>Engineering investment</h3><p>Frontend, backend foundation, database architecture, security foundations, tests and documentation.</p></div>
+    <div class="pillar"><span class="num">04</span><h3>Time advantage</h3><p>Skip the initial build and concentrate spending on integrations and operational requirements.</p></div>
+    <div class="pillar"><span class="num">05</span><h3>Ownership</h3><p>The agreed custom platform is yours, with freedom to continue with any developer. No recurring software licence fee.</p></div>
+    <div class="pillar"><span class="num">06</span><h3>Transition support</h3><p>60 days of complimentary technical support after handover reduce the risk of the transition.</p></div>
+  </div>
+  <p class="tiny muted mt6">No guaranteed hours saved, third-party valuation or buyer savings figure is claimed. The acquisition price is KSh 170,000.</p>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">13</span></footer>
+</section>
+
+<!-- 14 THE PROPOSAL -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">14 · The proposal</span></header>
+  <p class="kicker mt6">Commercial offer</p>
+  <h2>The acquisition.</h2>
+  <div class="mt4" style="display:flex;align-items:flex-end;gap:6mm">
+    <div class="big-price">KSh 170,000</div>
+    <div class="price-label" style="padding-bottom:2mm">One-time platform acquisition</div>
+  </div>
+  <div class="rule"></div>
+  <div class="two-col">
+    <div>
+      <h4>Included</h4>
+      <ul class="clean small">
+        <li>The agreed custom platform and source code.</li>
+        <li>Applicable project-specific intellectual property rights.</li>
+        <li>Backend foundation and database schema/migrations.</li>
+        <li>Existing documentation, tests and CI workflows.</li>
+        <li>Technical handover and transition guidance.</li>
+        <li>60 days of complimentary technical support.</li>
+      </ul>
+      <h4 class="mt4">Not included</h4>
+      <ul class="clean small">
+        <li class="no">New features or new integrations.</li>
+        <li class="no">Hosting, domain, database and third-party service charges.</li>
+        <li class="no">Payment-gateway fees or messaging costs.</li>
+        <li class="no">Future development, unless separately agreed.</li>
+      </ul>
+    </div>
+    <div class="card card--forest">
+      <p class="kicker kicker--gold">This is not</p>
+      <ul class="clean" style="color:rgba(248,245,238,.9)">
+        <li>A monthly subscription.</li>
+        <li>A recurring website rental.</li>
+        <li>A hosting package.</li>
+        <li>A perpetual free-development arrangement.</li>
+        <li>A promise that every future feature is included.</li>
+      </ul>
+      <div class="rule" style="background:rgba(248,245,238,.2)"></div>
+      <p class="small" style="margin:0;color:rgba(248,245,238,.8)">It is a one-time acquisition of an existing digital product, with a defined support period and a clear boundary between what is acquired and what is developed next.</p>
+    </div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">14</span></footer>
+</section>
+
+<!-- 15 HANDOVER AND SUPPORT -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">15 · Handover & support</span></header>
+  <p class="kicker mt6">Transition</p>
+  <h2>A controlled handover, then sixty days of support.</h2>
+  <div class="four-col mt4">
+    <div class="card"><p class="mono tiny gold">01</p><h4>Agreement</h4><p class="small muted" style="margin-bottom:0">The acquisition agreement is signed.</p></div>
+    <div class="card"><p class="mono tiny gold">02</p><h4>Payment</h4><p class="small muted" style="margin-bottom:0">The agreed payment clears.</p></div>
+    <div class="card"><p class="mono tiny gold">03</p><h4>Handover</h4><p class="small muted" style="margin-bottom:0">Source, documentation and transition.</p></div>
+    <div class="card"><p class="mono tiny gold">04</p><h4>Support</h4><p class="small muted" style="margin-bottom:0">60 days of complimentary technical support.</p></div>
+  </div>
+  <p class="tiny muted mt2">No payment schedule is proposed in this document; it is agreed in the acquisition agreement. Transfer occurs only after the agreement is signed, payment has cleared and handover arrangements are confirmed.</p>
+  <div class="two-col mt6">
+    <div class="card">
+      <h4>Support includes</h4>
+      <ul class="clean small">
+        <li>Troubleshooting existing delivered functionality.</li>
+        <li>Correction of covered defects in the delivered scope.</li>
+        <li>Deployment and configuration assistance.</li>
+        <li>Documentation clarification.</li>
+        <li>Technical transition guidance.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Support excludes</h4>
+      <ul class="clean small">
+        <li class="no">New features or integrations.</li>
+        <li class="no">Major redesigns or new operational workflows.</li>
+        <li class="no">Third-party service charges.</li>
+        <li class="no">Hosting and domain expenses.</li>
+        <li class="no">Issues caused by unauthorised or third-party modifications.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note mt6">The support period begins after cleared payment and formal handover and lasts 60 days. It is technical support for the delivered platform, not an open-ended development retainer.</div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">15</span></footer>
+</section>
+
+<!-- 16 NEXT STAGE -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">16 · The next stage</span></header>
+  <p class="kicker mt6">After the acquisition</p>
+  <h2>A realistic path from platform to operating business.</h2>
+  <p class="small muted">These are future development activities, not included commitments unless separately agreed and quoted.</p>
+  <ol class="steps mt4">
+    <li><strong>Confirm business information and catalogue.</strong> Owner-verified prices, stock, photographs, descriptions and horticultural details.</li>
+    <li><strong>Configure production hosting and database.</strong> Deploy the API, database and storefront with secure configuration.</li>
+    <li><strong>Complete catalogue verification.</strong> Replace illustrative imagery and confirm every product entry.</li>
+    <li><strong>Integrate M-Pesa or the selected payment provider.</strong> Real payment initiation, confirmation and reconciliation.</li>
+    <li><strong>Implement order processing.</strong> Turn a checkout into a tracked order the nursery can prepare and fulfil.</li>
+    <li><strong>Connect inventory and stock workflows.</strong> Keep availability aligned with the nursery's actual stock.</li>
+    <li><strong>Establish delivery and notification processes.</strong> Zones, rates, dispatch and customer messages.</li>
+    <li><strong>Complete operational testing and launch.</strong> End-to-end testing, security review and owner sign-off.</li>
+  </ol>
+  <div class="two-col mt4">
+    <div class="card card--sand"><h4>What the acquisition makes easier</h4><p class="small" style="margin:0">The platform, architecture, documentation and tests already exist, so this work starts from a developed foundation rather than a blank page.</p></div>
+    <div class="card"><h4>What it does not include</h4><p class="small" style="margin:0">None of the eight steps above is included in the KSh 170,000 price. Each is scoped and quoted separately with the buyer.</p></div>
+  </div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">16</span></footer>
+</section>
+
+<!-- 17 TERMS -->
+<section class="page">
+  <header class="page-head"><span class="brand">Mavuno <em>Seedlings</em></span><span class="section-label">17 · Terms summary</span></header>
+  <p class="kicker mt6">Acquisition terms</p>
+  <h2>The commercial shape, at a glance.</h2>
+  <table class="mt6">
+    <tr><td style="width:42mm"><strong>Acquisition price</strong></td><td>KSh 170,000, one-time.</td></tr>
+    <tr><td><strong>Structure</strong></td><td>Outright acquisition of the agreed custom platform; not a subscription or rental.</td></tr>
+    <tr><td><strong>Ownership</strong></td><td>Transfer of the agreed custom platform and applicable project-specific intellectual property rights. Third-party components remain under their own licences.</td></tr>
+    <tr><td><strong>Support</strong></td><td>60 days of complimentary technical support after cleared payment and formal handover, within the defined scope.</td></tr>
+    <tr><td><strong>Infrastructure</strong></td><td>Hosting, domain, database, payment-provider and other third-party costs are funded by the buyer unless separately agreed.</td></tr>
+    <tr><td><strong>Future development</strong></td><td>Separately scoped and quoted; not included.</td></tr>
+    <tr><td><strong>Transfer conditions</strong></td><td>Signed acquisition agreement, cleared payment and confirmed handover arrangements.</td></tr>
+    <tr><td><strong>Agreement</strong></td><td>The final terms will be set out in a written acquisition agreement prepared by the parties.</td></tr>
+  </table>
+  <div class="note mt6">This document is a commercial proposal, not a binding agreement. Amounts are in Kenyan shillings. Platform capabilities described here were inspected in the project repository in December 2026.</div>
+  <footer class="page-foot"><span>Mavuno Fruit Seedlings · Digital Platform Acquisition Proposal</span><span class="pageno">17</span></footer>
+</section>
+
+<!-- 18 CLOSING -->
+<section class="page" style="background:var(--forest);color:var(--ivory)">
+  <header class="page-head" style="border-color:rgba(248,245,238,.2)"><span class="brand" style="color:var(--ivory)">Mavuno <em style="color:#A9C3AE">Seedlings</em></span><span class="section-label" style="color:rgba(248,245,238,.6)">18 · Closing</span></header>
+  <div style="margin-top:36mm;max-width:150mm">
+    <p class="kicker kicker--gold">The invitation</p>
+    <p class="quote" style="color:var(--ivory);font-size:24pt">An existing digital foundation. A clearer customer journey. A platform ready to be developed around the way Mavuno Fruit Seedlings operates.</p>
+    <p class="mt6" style="color:rgba(248,245,238,.82);font-size:11pt;max-width:125mm">The next step is a working session to review the platform, confirm the acquisition scope and agree on handover. The proposal is KSh 170,000 for the one-time acquisition, with 60 days of complimentary support.</p>
+    <div class="mt8" style="display:flex;gap:5mm">
+      <span class="pill" style="border-color:rgba(248,245,238,.35);color:rgba(248,245,238,.8)">Acquisition · KSh 170,000</span>
+      <span class="pill" style="border-color:rgba(248,245,238,.35);color:rgba(248,245,238,.8)">Support · 60 days</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:17mm;right:17mm;bottom:22mm;border-top:.3mm solid rgba(248,245,238,.22);padding-top:4mm;display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <p class="kicker" style="color:var(--gold);margin-bottom:1.5mm">Prepared by</p>
+      <p style="margin:0;font-family:var(--display);font-size:14pt;color:var(--ivory)">Donnel Muga</p>
+      <p style="margin:1mm 0 0;font-size:8pt;color:rgba(248,245,238,.6)">Platform developer · December 2026</p>
+    </div>
+    <div style="text-align:right">
+      <p class="kicker" style="color:var(--gold);margin-bottom:1.5mm">Prepared for</p>
+      <p style="margin:0;font-family:var(--display);font-size:14pt;color:var(--ivory)">Mavuno Fruit Seedlings</p>
+      <p style="margin:1mm 0 0;font-size:8pt;color:rgba(248,245,238,.6)">Syokimau · Katani Road · Kenya</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // QA helper only: ?page=N hides every other page so each can be
+  // screenshotted and inspected individually. It has no effect on printing.
+  const pageParam = new URLSearchParams(location.search).get('page');
+  if (pageParam) {
+    document.querySelectorAll('.page').forEach((p, i) => {
+      if (i + 1 !== Number(pageParam)) p.style.display = 'none';
+    });
+  }
+</script>
+</body>
+</html>

@@ -111,7 +111,7 @@ export default function ProductDetail() {
         </div>
       </div>
       <div className="mt-16">
-        <div role="tablist" aria-label="Product information" className="flex gap-6 border-b border-hairline">
+        <div role="tablist" aria-label="Product information" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-hairline">
           {visibleTabs.map((tab, index) => (
             <button
               key={tab}

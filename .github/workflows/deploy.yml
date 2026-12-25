@@ -43,6 +43,11 @@ jobs:
         run: npm ci
 
       - name: Build frontend
+        env:
+          # Public API origin (not a secret). Set as a repository variable.
+          # When unset, administration is unavailable in the public build and
+          # says so; the storefront still works.
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: npm run build
 
       - name: Configure GitHub Pages

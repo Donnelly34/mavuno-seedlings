@@ -1,5 +1,6 @@
 // src/pages/Checkout.jsx
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -16,6 +17,7 @@ const inputClass =
 const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 export default function Checkout() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(0);
   const { items } = useCartStore();
@@ -75,32 +77,49 @@ export default function Checkout() {
 
       <h1 className="sr-only">Checkout</h1>
 
-      <div className="flex items-center justify-between mb-10">
-        {steps.map((label, i) => (
-          <div
-            key={label}
-            className="flex items-center flex-1"
-            aria-current={i === step ? 'step' : undefined}
-          >
+      <div className="mb-10">
+        <div className="flex items-center">
+          {steps.map((label, i) => (
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                i <= step ? 'bg-leaf text-white' : 'bg-mist text-soil'
-              }`}
+              key={label}
+              className="flex flex-1 items-center last:flex-none"
+              aria-current={i === step ? 'step' : undefined}
             >
-              {i < step ? <Check className="h-4 w-4" aria-hidden="true" /> : i + 1}
+              <div
+                className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sm font-medium ${
+                  i <= step ? 'bg-leaf text-white' : 'bg-mist text-soil'
+                }`}
+              >
+                {i < step ? <Check className="h-4 w-4" aria-hidden="true" /> : i + 1}
+              </div>
+              <span
+                className={`ml-2 hidden text-sm sm:inline ${
+                  i <= step ? 'text-forest font-medium' : 'text-soil/50'
+                }`}
+              >
+                {label}
+              </span>
+              {i < steps.length - 1 && (
+                <div className="flex-1 h-px mx-2 bg-mist" aria-hidden="true" />
+              )}
             </div>
+          ))}
+        </div>
+
+        {/* Labels sit under the connected track on narrow screens so the
+            fourth step cannot force the page wider than the viewport. */}
+        <div className="mt-2 grid grid-cols-4 gap-1 sm:hidden">
+          {steps.map((label, i) => (
             <span
-              className={`ml-2 text-sm ${
+              key={label}
+              className={`min-w-0 break-words text-center text-[10px] leading-tight ${
                 i <= step ? 'text-forest font-medium' : 'text-soil/50'
               }`}
             >
               {label}
             </span>
-            {i < steps.length - 1 && (
-              <div className="flex-1 h-px mx-2 bg-mist" aria-hidden="true" />
-            )}
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       <AnimatePresence mode="wait" custom={direction}>
@@ -303,7 +322,7 @@ export default function Checkout() {
             Place Order
           </Button>
         ) : (
-          <Button onClick={() => { window.location.href = '/'; }}>
+          <Button onClick={() => navigate('/shop')}>
             Continue Shopping
           </Button>
         )}

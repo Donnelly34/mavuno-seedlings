@@ -54,6 +54,23 @@ test('CORS allows configured origins and omits headers for others', async (t) =>
     headers: { origin: 'https://evil.example' },
   });
   assert.equal(denied.headers['access-control-allow-origin'], undefined);
+
+  // Regression: the admin SPA saves catalogue changes with PATCH. A missing
+  // method in the preflight response blocks every save in the browser.
+  const preflight = await app.inject({
+    method: 'OPTIONS',
+    url: '/api/v1/admin/catalogue/products/av-001',
+    headers: {
+      origin: 'http://localhost:5173',
+      'access-control-request-method': 'PATCH',
+      'access-control-request-headers': 'content-type,x-csrf-token',
+    },
+  });
+  assert.equal(preflight.statusCode, 204);
+  assert.match(
+    preflight.headers['access-control-allow-methods'] ?? '',
+    /PATCH/
+  );
 });
 
 test('application validation errors become 422 problems', async (t) => {

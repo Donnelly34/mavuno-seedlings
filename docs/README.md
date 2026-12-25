@@ -70,6 +70,7 @@ All 16 assigned documents are accounted for. **None is APPROVED.**
 | Document | Purpose | Status |
 |---|---|---|
 | `DEVELOPER_HANDOVER_GUIDE.md` | Central onboarding guide for the next engineering team | CURRENT |
+| `PRODUCTION_DEPLOYMENT.md` | Production readiness audit, hosting recommendation, environment configuration and database strategy | PREPARED |
 | `B1_IMPLEMENTATION_CHANGELOG.md`, `B1_FINAL_VERIFICATION_REPORT.md`, `B1_FINAL_CLOSURE_REPORT.md` | Catalogue milestone record | DRAFT |
 | `M1_*` documents | Payment/order design package (design only, nothing implemented) | DRAFT |
 | `ACCESSIBILITY_STANDARDS.md`, `ACCESSIBILITY_REMEDIATION_REGISTER.md` | Accessibility baseline and register | DRAFT |
